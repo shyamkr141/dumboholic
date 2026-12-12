@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { dbRun } from "@/lib/mysql";
 import { getCategories } from "@/lib/queries";
 
 export async function GET() {
-  return NextResponse.json({ categories: getCategories() });
+  return NextResponse.json({ categories: await getCategories() });
 }
 
 export async function POST(req: Request) {
@@ -21,11 +21,11 @@ export async function POST(req: Request) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
-  const db = getDb();
-  const res = db
-    .prepare("INSERT INTO categories (name, slug, description, image, sort_order) VALUES (?, ?, ?, ?, 99)")
-    .run(name.trim(), slug, description || "", image || "/images/whey-isolate.png");
-  return NextResponse.json({ id: Number(res.lastInsertRowid), slug }, { status: 201 });
+  const res = await dbRun(
+    "INSERT INTO categories (name, slug, description, image, sort_order) VALUES (?, ?, ?, ?, 99)",
+    [name.trim(), slug, description || "", image || "/images/whey-isolate.jpg"]
+  );
+  return NextResponse.json({ id: res.insertId, slug }, { status: 201 });
 }
 
 export async function DELETE(req: Request) {
@@ -36,7 +36,6 @@ export async function DELETE(req: Request) {
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });
-  const db = getDb();
-  db.prepare("DELETE FROM categories WHERE id = ?").run(Number(id));
+  await dbRun("DELETE FROM categories WHERE id = ?", [Number(id)]);
   return NextResponse.json({ ok: true });
 }

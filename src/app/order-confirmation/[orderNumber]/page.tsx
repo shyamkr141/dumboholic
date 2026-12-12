@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Package, Truck } from "lucide-react";
-import { getDb } from "@/lib/db";
+import { dbGet } from "@/lib/mysql";
 import { hydrateOrder } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
@@ -12,10 +12,10 @@ export default async function OrderConfirmationPage({
   params: Promise<{ orderNumber: string }>;
 }) {
   const { orderNumber } = await params;
-  const db = getDb();
-  const row = db
-    .prepare("SELECT * FROM orders WHERE order_number = ?")
-    .get(orderNumber) as Record<string, unknown> | undefined;
+  const row = await dbGet<Record<string, unknown>>(
+    "SELECT * FROM orders WHERE order_number = ?",
+    [orderNumber]
+  );
 
   if (!row) notFound();
   const order = hydrateOrder(row);

@@ -1,14 +1,14 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { getDb } from "@/lib/db";
+import { dbGet, dbRun } from "@/lib/mysql";
 
 export async function POST(req: Request) {
   try {
     const { order_number } = await req.json();
-    const db = getDb();
-    const order = db
-      .prepare("SELECT id, order_number, total FROM orders WHERE order_number = ?")
-      .get(order_number) as { id: number; order_number: string; total: number } | undefined;
+    const order = await dbGet<{ id: number; order_number: string; total: number }>(
+      "SELECT id, order_number, total FROM orders WHERE order_number = ?",
+      [order_number]
+    );
 
     if (!order) {
       return NextResponse.json({ error: "Order not found." }, { status: 404 });
@@ -17,7 +17,6 @@ export async function POST(req: Request) {
     const keyId = process.env.RAZORPAY_KEY_ID;
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
 
-    // If real Razorpay credentials are configured, create a live Razorpay order
     if (keyId && keySecret) {
       const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
       const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
@@ -27,7 +26,7 @@ export async function POST(req: Request) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          amount: order.total * 100, // paise
+          amount: order.total * 100,
           currency: "INR",
           receipt: order.order_number,
         }),
@@ -36,7 +35,7 @@ export async function POST(req: Request) {
       if (!rzpRes.ok) {
         return NextResponse.json({ error: data.error?.description || "Razorpay error" }, { status: 500 });
       }
-      db.prepare("UPDATE orders SET razorpay_order_id = ? WHERE id = ?").run(data.id, order.id);
+      await dbRun("UPDATE orders SET razorpay_order_id = ? WHERE id = ?", [data.id, order.id]);
       return NextResponse.json({
         mode: "live",
         key_id: keyId,
@@ -46,9 +45,8 @@ export async function POST(req: Request) {
       });
     }
 
-    // Otherwise run in integrated Razorpay Sandbox/Demo mode so UPI / Cards / NetBanking flow works immediately
     const demoOrderId = `order_rzp_${crypto.randomBytes(6).toString("hex")}`;
-    db.prepare("UPDATE orders SET razorpay_order_id = ? WHERE id = ?").run(demoOrderId, order.id);
+    await dbRun("UPDATE orders SET razorpay_order_id = ? WHERE id = ?", [demoOrderId, order.id]);
 
     return NextResponse.json({
       mode: "sandbox",

@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { dbRun } from "@/lib/mysql";
 import { getBanners } from "@/lib/queries";
 
 export async function GET() {
-  return NextResponse.json({ banners: getBanners(false) });
+  return NextResponse.json({ banners: await getBanners(false) });
 }
 
 export async function POST(req: Request) {
@@ -16,22 +16,20 @@ export async function POST(req: Request) {
   if (!title || !subtitle) {
     return NextResponse.json({ error: "Title and subtitle are required." }, { status: 400 });
   }
-  const db = getDb();
-  const res = db
-    .prepare(
-      `INSERT INTO banners (title, subtitle, cta_text, cta_link, image, badge, active, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, 1)`
-    )
-    .run(
+  const res = await dbRun(
+    `INSERT INTO banners (title, subtitle, cta_text, cta_link, image, badge, active, sort_order)
+     VALUES (?, ?, ?, ?, ?, ?, ?, 1)`,
+    [
       title,
       subtitle,
       cta_text || "Shop Now",
       cta_link || "/shop",
       image || "/images/hero-banner.jpg",
       badge || "",
-      active === false ? 0 : 1
-    );
-  return NextResponse.json({ id: Number(res.lastInsertRowid) }, { status: 201 });
+      active === false ? 0 : 1,
+    ]
+  );
+  return NextResponse.json({ id: res.insertId }, { status: 201 });
 }
 
 export async function DELETE(req: Request) {
@@ -41,7 +39,6 @@ export async function DELETE(req: Request) {
   }
   const { searchParams } = new URL(req.url);
   const id = searchParams.get("id");
-  const db = getDb();
-  db.prepare("DELETE FROM banners WHERE id = ?").run(Number(id));
+  await dbRun("DELETE FROM banners WHERE id = ?", [Number(id)]);
   return NextResponse.json({ ok: true });
 }

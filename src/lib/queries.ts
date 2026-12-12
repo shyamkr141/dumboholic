@@ -1,4 +1,4 @@
-import { getDb } from "./db";
+import { dbAll, dbGet } from "./mysql";
 import type { Banner, Category, Order, Product, Review } from "@/types";
 
 interface RawProductRow {
@@ -37,28 +37,24 @@ export function hydrateProduct(row: RawProductRow): Product {
   };
 }
 
-export function getCategories(): Category[] {
-  const db = getDb();
-  return db
-    .prepare(
-      `SELECT c.*, COUNT(p.id) as product_count
-       FROM categories c
-       LEFT JOIN products p ON p.category_id = c.id
-       GROUP BY c.id
-       ORDER BY c.sort_order ASC, c.id ASC`
-    )
-    .all() as unknown as Category[];
+export async function getCategories(): Promise<Category[]> {
+  return dbAll<Category>(
+    `SELECT c.id, c.name, c.slug, c.description, c.image, c.sort_order, COUNT(p.id) as product_count
+     FROM categories c
+     LEFT JOIN products p ON p.category_id = c.id
+     GROUP BY c.id, c.name, c.slug, c.description, c.image, c.sort_order
+     ORDER BY c.sort_order ASC, c.id ASC`
+  );
 }
 
-export function getBanners(onlyActive = true): Banner[] {
-  const db = getDb();
+export async function getBanners(onlyActive = true): Promise<Banner[]> {
   const sql = onlyActive
     ? "SELECT * FROM banners WHERE active = 1 ORDER BY sort_order ASC, id ASC"
     : "SELECT * FROM banners ORDER BY sort_order ASC, id ASC";
-  return db.prepare(sql).all() as unknown as Banner[];
+  return dbAll<Banner>(sql);
 }
 
-export function getProducts(filters?: {
+export async function getProducts(filters?: {
   category?: string;
   search?: string;
   minPrice?: number;
@@ -70,8 +66,7 @@ export function getProducts(filters?: {
   badge?: string;
   limit?: number;
   offset?: number;
-}): { products: Product[]; total: number } {
-  const db = getDb();
+}): Promise<{ products: Product[]; total: number }> {
   const where: string[] = ["1=1"];
   const params: (string | number)[] = [];
 
@@ -123,67 +118,60 @@ export function getProducts(filters?: {
   }
 
   const whereSql = where.join(" AND ");
-  const countRow = db
-    .prepare(
-      `SELECT COUNT(*) as total FROM products p LEFT JOIN categories c ON p.category_id = c.id WHERE ${whereSql}`
-    )
-    .get(...params) as { total: number };
+  const countRow = await dbGet<{ total: number }>(
+    `SELECT COUNT(*) as total FROM products p LEFT JOIN categories c ON p.category_id = c.id WHERE ${whereSql}`,
+    params
+  );
 
   const limit = filters?.limit ?? 50;
   const offset = filters?.offset ?? 0;
 
-  const rows = db
-    .prepare(
-      `SELECT p.*, c.name as category_name, c.slug as category_slug
-       FROM products p
-       LEFT JOIN categories c ON p.category_id = c.id
-       WHERE ${whereSql}
-       ORDER BY ${orderBy}
-       LIMIT ? OFFSET ?`
-    )
-    .all(...params, limit, offset) as unknown as RawProductRow[];
+  const rows = await dbAll<RawProductRow>(
+    `SELECT p.*, c.name as category_name, c.slug as category_slug
+     FROM products p
+     LEFT JOIN categories c ON p.category_id = c.id
+     WHERE ${whereSql}
+     ORDER BY ${orderBy}
+     LIMIT ? OFFSET ?`,
+    [...params, limit, offset]
+  );
 
   return {
     products: rows.map(hydrateProduct),
-    total: countRow.total,
+    total: Number(countRow?.total || 0),
   };
 }
 
-export function getProductBySlug(slug: string): Product | null {
-  const db = getDb();
-  const row = db
-    .prepare(
-      `SELECT p.*, c.name as category_name, c.slug as category_slug
-       FROM products p
-       LEFT JOIN categories c ON p.category_id = c.id
-       WHERE p.slug = ?`
-    )
-    .get(slug) as unknown as RawProductRow | undefined;
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  const row = await dbGet<RawProductRow>(
+    `SELECT p.*, c.name as category_name, c.slug as category_slug
+     FROM products p
+     LEFT JOIN categories c ON p.category_id = c.id
+     WHERE p.slug = ?`,
+    [slug]
+  );
   return row ? hydrateProduct(row) : null;
 }
 
-export function getApprovedReviews(productId?: number, limit = 20): Review[] {
-  const db = getDb();
+export async function getApprovedReviews(productId?: number, limit = 20): Promise<Review[]> {
   if (productId) {
-    return db
-      .prepare(
-        `SELECT r.*, p.name as product_name
-         FROM reviews r
-         LEFT JOIN products p ON r.product_id = p.id
-         WHERE r.product_id = ? AND r.status = 'approved'
-         ORDER BY r.created_at DESC LIMIT ?`
-      )
-      .all(productId, limit) as unknown as Review[];
-  }
-  return db
-    .prepare(
+    return dbAll<Review>(
       `SELECT r.*, p.name as product_name
        FROM reviews r
        LEFT JOIN products p ON r.product_id = p.id
-       WHERE r.status = 'approved'
-       ORDER BY r.created_at DESC LIMIT ?`
-    )
-    .all(limit) as unknown as Review[];
+       WHERE r.product_id = ? AND r.status = 'approved'
+       ORDER BY r.created_at DESC LIMIT ?`,
+      [productId, limit]
+    );
+  }
+  return dbAll<Review>(
+    `SELECT r.*, p.name as product_name
+     FROM reviews r
+     LEFT JOIN products p ON r.product_id = p.id
+     WHERE r.status = 'approved'
+     ORDER BY r.created_at DESC LIMIT ?`,
+    [limit]
+  );
 }
 
 export function hydrateOrder(row: Record<string, unknown>): Order {

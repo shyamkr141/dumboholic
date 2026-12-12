@@ -11,9 +11,11 @@ export const metadata: Metadata = {
     "Browse Dumboholic whey protein isolates, pre-workouts, micronized creatine, vitamins, and gym accessories.",
 };
 
-export default function ShopPage() {
-  const categories = getCategories();
-  const { products, total } = getProducts({ limit: 8 });
+export default async function ShopPage() {
+  const [categories, { products, total }] = await Promise.all([
+    getCategories(),
+    getProducts({ limit: 8 }),
+  ]);
 
   return (
     <Suspense fallback={<div className="max-w-7xl mx-auto p-10">Loading store...</div>}>

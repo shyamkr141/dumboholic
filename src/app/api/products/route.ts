@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { dbRun } from "@/lib/mysql";
 import { getProducts } from "@/lib/queries";
 
 export async function GET(req: Request) {
@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   const limit = searchParams.get("limit") ? Number(searchParams.get("limit")) : 24;
   const offset = searchParams.get("offset") ? Number(searchParams.get("offset")) : 0;
 
-  const data = getProducts({ category, search, sort, minPrice, maxPrice, limit, offset });
+  const data = await getProducts({ category, search, sort, minPrice, maxPrice, limit, offset });
   return NextResponse.json(data);
 }
 
@@ -53,16 +53,13 @@ export async function POST(req: Request) {
       .replace(/(^-|-$)/g, "");
     const slug = `${baseSlug}-${Date.now().toString().slice(-4)}`;
 
-    const db = getDb();
-    const res = db
-      .prepare(
-        `INSERT INTO products (
-          name, slug, sku, category_id, description, short_description,
-          price, original_price, stock, badge, featured, is_new_arrival, is_bestseller,
-          images, variants, specs, features
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      )
-      .run(
+    const res = await dbRun(
+      `INSERT INTO products (
+        name, slug, sku, category_id, description, short_description,
+        price, original_price, stock, badge, featured, is_new_arrival, is_bestseller,
+        images, variants, specs, features
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
         name.trim(),
         slug,
         (sku || `DH-${Date.now().toString().slice(-5)}`).trim(),
@@ -76,13 +73,14 @@ export async function POST(req: Request) {
         featured ? 1 : 0,
         is_new_arrival ? 1 : 0,
         is_bestseller ? 1 : 0,
-        JSON.stringify(Array.isArray(images) && images.length ? images : ["/images/whey-isolate.png"]),
+        JSON.stringify(Array.isArray(images) && images.length ? images : ["/images/whey-isolate.jpg"]),
         JSON.stringify(Array.isArray(variants) ? variants : []),
         JSON.stringify(specs || {}),
-        JSON.stringify(Array.isArray(features) ? features : [])
-      );
+        JSON.stringify(Array.isArray(features) ? features : []),
+      ]
+    );
 
-    return NextResponse.json({ id: Number(res.lastInsertRowid), slug }, { status: 201 });
+    return NextResponse.json({ id: res.insertId, slug }, { status: 201 });
   } catch (err) {
     console.error("Create product error:", err);
     return NextResponse.json({ error: "Failed to create product." }, { status: 500 });

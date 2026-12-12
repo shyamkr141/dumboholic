@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDb } from "@/lib/db";
+import { dbGet, dbRun } from "@/lib/mysql";
 import { hashPassword, SESSION_COOKIE_NAME, signSessionToken } from "@/lib/auth";
 
 export async function POST(req: Request) {
@@ -11,20 +11,18 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-    const db = getDb();
-    const existing = db
-      .prepare("SELECT id FROM users WHERE LOWER(email) = LOWER(?)")
-      .get(email.trim());
+    const existing = await dbGet("SELECT id FROM users WHERE LOWER(email) = LOWER(?)", [email.trim()]);
     if (existing) {
       return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
     }
 
-    const result = db
-      .prepare("INSERT INTO users (name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, 'customer')")
-      .run(name.trim(), email.trim().toLowerCase(), (phone || "").trim(), hashPassword(password));
+    const result = await dbRun(
+      "INSERT INTO users (name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, 'customer')",
+      [name.trim(), email.trim().toLowerCase(), (phone || "").trim(), hashPassword(password)]
+    );
 
     const sessionUser = {
-      id: Number(result.lastInsertRowid),
+      id: result.insertId,
       name: name.trim(),
       email: email.trim().toLowerCase(),
       phone: (phone || "").trim(),

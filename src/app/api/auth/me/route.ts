@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser, SESSION_COOKIE_NAME, signSessionToken } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { dbRun } from "@/lib/mysql";
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -17,12 +17,11 @@ export async function PATCH(req: Request) {
     return NextResponse.json({ error: "Name is required." }, { status: 400 });
   }
 
-  const db = getDb();
-  db.prepare("UPDATE users SET name = ?, phone = ? WHERE id = ?").run(
+  await dbRun("UPDATE users SET name = ?, phone = ? WHERE id = ?", [
     name.trim(),
     (phone || "").trim(),
-    user.id
-  );
+    user.id,
+  ]);
 
   const updated = { ...user, name: name.trim(), phone: (phone || "").trim() };
   const token = signSessionToken(updated);

@@ -17,8 +17,8 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const banners = getBanners(true);
+export default async function HomePage() {
+  const banners = await getBanners(true);
   const hero = banners[0] || {
     title: "Precision Nutrition. Zero Compromise.",
     subtitle:
@@ -29,11 +29,16 @@ export default function HomePage() {
     badge: "NEW SEASON DROP • UP TO 25% OFF",
   };
 
-  const categories = getCategories();
-  const bestsellers = getProducts({ bestseller: true, limit: 4 }).products;
-  const newArrivals = getProducts({ newArrival: true, limit: 4 }).products;
-  const featured = getProducts({ featured: true, limit: 4 }).products;
-  const reviews = getApprovedReviews(undefined, 3);
+  const [categories, bestsellersRes, newArrivalsRes, featuredRes, reviews] = await Promise.all([
+    getCategories(),
+    getProducts({ bestseller: true, limit: 4 }),
+    getProducts({ newArrival: true, limit: 4 }),
+    getProducts({ featured: true, limit: 4 }),
+    getApprovedReviews(undefined, 3),
+  ]);
+  const bestsellers = bestsellersRes.products;
+  const newArrivals = newArrivalsRes.products;
+  const featured = featuredRes.products;
 
   return (
     <div className="space-y-14 sm:space-y-20">

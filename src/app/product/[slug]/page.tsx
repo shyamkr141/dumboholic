@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return { title: "Product Not Found" };
   return {
     title: product.name,
@@ -25,11 +25,14 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const reviews = getApprovedReviews(product.id);
-  const related = getProducts({ limit: 5 }).products.filter((p) => p.id !== product.id).slice(0, 4);
+  const [reviews, relatedRes] = await Promise.all([
+    getApprovedReviews(product.id),
+    getProducts({ limit: 5 }),
+  ]);
+  const related = relatedRes.products.filter((p) => p.id !== product.id).slice(0, 4);
 
   return (
     <ProductDetailClient
