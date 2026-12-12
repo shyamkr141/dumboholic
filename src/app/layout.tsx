@@ -37,10 +37,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable} ${mono.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#0A0A0A] antialiased">
+      <body className="min-h-screen w-full overflow-x-hidden flex flex-col bg-[#F5F5F7] text-[#0A0A0A] antialiased">
         <StoreProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 w-full overflow-x-clip">{children}</main>
           <Footer />
           <CartDrawer />
           <QuickViewModal />

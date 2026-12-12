@@ -73,46 +73,47 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E4E4E7]">
+    <header className="sticky top-0 z-40 w-full max-w-full overflow-x-clip bg-white/95 backdrop-blur-md border-b border-[#E4E4E7]">
       {/* 1. Announcement Bar */}
-      <div className="bg-[#0A0A0A] text-white text-[10px] sm:text-xs py-2 px-3 text-center font-medium tracking-wide">
-        <span className="inline-flex items-center gap-1.5 flex-wrap justify-center">
-          <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
+      <div className="bg-[#0A0A0A] text-white text-[10px] sm:text-xs py-2 px-2 sm:px-3 text-center font-medium tracking-wide">
+        <span className="inline-flex items-center gap-1 sm:gap-1.5 flex-wrap justify-center">
+          <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-500 shrink-0" />
           <span>
             FREE SHIPPING ₹999+ • CODE{" "}
-            <span className="font-mono text-amber-400 font-semibold">DUMBO10</span> FOR 10% OFF
+            <span className="font-mono text-red-400 font-semibold">DUMBO10</span> FOR 10% OFF
           </span>
         </span>
       </div>
 
       {/* 2. Main Header */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Mobile menu button */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 -ml-1 text-[#0A0A0A] hover:bg-[#ECECEF] rounded-lg"
-          aria-label="Toggle Menu"
-        >
-          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4">
+        {/* Left: Mobile menu + Brand Logo */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="lg:hidden p-1.5 text-[#0A0A0A] hover:bg-[#ECECEF] rounded-lg shrink-0"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
 
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2 shrink-0 group">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-red-600 flex items-center justify-center shadow-sm group-hover:bg-[#0A0A0A] transition-colors">
-            <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-white transition-colors" fill="none" stroke="currentColor" strokeWidth="2.4">
-              <path d="M6 4h7a7 7 0 0 1 0 16H6V4z" />
-              <path d="M10 9h3a3 3 0 0 1 0 6h-3V9z" />
-            </svg>
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#0A0A0A]">
-              DUMBOHOLIC
-            </span>
-            <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-red-600 font-semibold">
-              Nutrition Lab
-            </span>
-          </div>
-        </Link>
+          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0 group">
+            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-red-600 flex items-center justify-center shadow-sm group-hover:bg-[#0A0A0A] transition-colors shrink-0">
+              <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-white transition-colors" fill="none" stroke="currentColor" strokeWidth="2.4">
+                <path d="M6 4h7a7 7 0 0 1 0 16H6V4z" />
+                <path d="M10 9h3a3 3 0 0 1 0 6h-3V9z" />
+              </svg>
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="font-display font-extrabold text-[14px] sm:text-lg tracking-tight text-[#0A0A0A]">
+                DUMBOHOLIC
+              </span>
+              <span className="text-[8px] sm:text-[10px] tracking-[0.16em] uppercase text-red-600 font-semibold">
+                Nutrition Lab
+              </span>
+            </div>
+          </Link>
+        </div>
 
         {/* Search Bar with Live Suggestions */}
         <div ref={searchRef} className="hidden md:block relative flex-1 max-w-md mx-4">
@@ -159,7 +160,7 @@ export function Header() {
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
           {user?.role === "admin" && (
             <Link
               href="/admin"
@@ -172,12 +173,12 @@ export function Header() {
 
           <Link
             href="/account?tab=wishlist"
-            className="relative p-2.5 rounded-full hover:bg-[#ECECEF] transition-colors"
+            className="relative p-1.5 sm:p-2.5 rounded-full hover:bg-[#ECECEF] transition-colors"
             aria-label="Wishlist"
           >
-            <Heart className="w-5 h-5 text-[#0A0A0A]" />
+            <Heart className="w-[18px] h-[18px] sm:w-5 sm:h-5 text-[#0A0A0A]" />
             {wishlistIds.length > 0 && (
-              <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-red-600 text-white text-[9px] sm:text-[10px] font-bold flex items-center justify-center">
                 {wishlistIds.length}
               </span>
             )}
@@ -185,9 +186,9 @@ export function Header() {
 
           <Link
             href={user ? "/account" : "/login"}
-            className="flex items-center gap-1.5 px-2.5 py-2 rounded-full hover:bg-[#ECECEF] transition-colors text-sm font-medium"
+            className="flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-2 rounded-full hover:bg-[#ECECEF] transition-colors text-sm font-medium"
           >
-            <User className="w-5 h-5 text-[#0A0A0A]" />
+            <User className="w-[18px] h-[18px] sm:w-5 sm:h-5 text-[#0A0A0A]" />
             <span className="hidden xl:inline text-xs font-semibold">
               {user ? user.name.split(" ")[0] : "Login"}
             </span>
@@ -195,12 +196,12 @@ export function Header() {
 
           <button
             onClick={() => setCartOpen(true)}
-            className="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#0A0A0A] text-white hover:bg-neutral-800 transition-colors text-sm font-semibold"
+            className="relative flex items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-[#0A0A0A] text-white hover:bg-neutral-800 transition-colors text-xs sm:text-sm font-semibold"
             aria-label="Open Cart"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span className="hidden sm:inline">Cart</span>
-            <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-red-600 text-[#0A0A0A] text-xs font-bold tabular-nums">
+            <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] sm:min-w-[20px] sm:h-5 px-1 rounded-full bg-red-600 text-white text-[10px] sm:text-xs font-bold tabular-nums">
               {cartCount}
             </span>
           </button>

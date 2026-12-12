@@ -110,7 +110,7 @@ export default async function HomePage() {
           </div>
           <Link
             href="/shop"
-            className="text-sm font-semibold text-[#0A0A0A] hover:text-red-600 inline-flex items-center gap-1"
+            className="text-xs sm:text-sm font-semibold text-[#0A0A0A] hover:text-red-600 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
           >
             View All <ArrowRight className="w-4 h-4" />
           </Link>
