@@ -60,7 +60,7 @@ export function seedDatabase(db: DatabaseSync) {
       name: "Creatine & Amino",
       slug: "creatine-amino",
       description: "200-mesh micronized creatine monohydrate & fermented BCAAs for peak power.",
-      image: "/images/creatine.jpg",
+      image: "/images/creatine/01-main.jpg",
       sort_order: 3,
     },
     {
@@ -219,7 +219,14 @@ export function seedDatabase(db: DatabaseSync) {
       featured: 1,
       is_new_arrival: 0,
       is_bestseller: 1,
-      images: ["/images/creatine.jpg"],
+      images: [
+        "/images/creatine/01-main.jpg",
+        "/images/creatine/02-lifestyle.jpg",
+        "/images/creatine/03-benefits-scoop.jpg",
+        "/images/creatine/04-3g-servings.jpg",
+        "/images/creatine/05-how-to-use.jpg",
+        "/images/creatine/06-athlete-banner.jpg",
+      ],
       variants: [
         { name: "250g (83 Servings) / Unflavored", price: 699, original_price: 999, stock: 55 },
         { name: "500g (166 Servings) / Unflavored", price: 1249, original_price: 1799, stock: 30 },

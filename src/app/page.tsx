@@ -415,7 +415,7 @@ export default async function HomePage() {
           {[
             { src: "/images/whey-isolate.jpg", label: "Morning Isolate Shake" },
             { src: "/images/pre-workout.jpg", label: "Heavy Pull Day Fuel" },
-            { src: "/images/creatine.jpg", label: "Daily 3g Strength Stack" },
+            { src: "/images/creatine/02-lifestyle.jpg", label: "Daily 3g Strength Stack" },
             { src: "/images/vitamins.jpg", label: "Nighttime Recovery" },
           ].map((post) => (
             <Link

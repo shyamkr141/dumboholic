@@ -211,6 +211,54 @@ async function initMySqlSchema(pool: Pool) {
     }
   }
 
+  // Always sync official Dumboholic Creatine Monohydrate gallery images into MySQL
+  const creatineImages = [
+    "/images/creatine/01-main.jpg",
+    "/images/creatine/02-lifestyle.jpg",
+    "/images/creatine/03-benefits-scoop.jpg",
+    "/images/creatine/04-3g-servings.jpg",
+    "/images/creatine/05-how-to-use.jpg",
+    "/images/creatine/06-athlete-banner.jpg",
+  ];
+  await pool.execute(
+    `UPDATE products SET
+      name = ?,
+      short_description = ?,
+      description = ?,
+      images = ?,
+      variants = ?,
+      specs = ?,
+      features = ?
+     WHERE slug = 'micronized-creatine-monohydrate'`,
+    [
+      "Dumboholic Creatine Monohydrate (Unflavoured)",
+      "100% pure Creatine Monohydrate — 3g per serving, 33 servings (100g). Improved absorption, strength & faster recovery.",
+      "Unleash your true strength with Dumboholic Nutrition Creatine Monohydrate (Unflavoured). Each serving delivers 3g of 100% pure nutraceutical-grade creatine monohydrate to support muscle growth, boost performance, enhance endurance, and fuel cellular energy. Mix 1 scoop (3g) in 150–250ml water once daily, preferably post-workout.",
+      JSON.stringify(creatineImages),
+      JSON.stringify([
+        { name: "100g (33 Servings) / Unflavoured", price: 699, original_price: 999, stock: 55 },
+        { name: "250g (83 Servings) / Unflavoured", price: 1199, original_price: 1699, stock: 30 },
+      ]),
+      JSON.stringify({
+        "Creatine per Serving": "3g (100% Pure)",
+        "Net Weight": "100g (33 Servings)",
+        Flavour: "Unflavoured",
+        Category: "Nutraceutical (Vegetarian)",
+        "How to Use": "Mix 1 scoop (3–5g) in 200–250ml water daily",
+      }),
+      JSON.stringify([
+        "100% pure Creatine Monohydrate — zero fillers",
+        "Supports muscle mass growth & explosive strength",
+        "Improved absorption for faster recovery",
+        "Boosts cellular energy (ATP) & workout endurance",
+      ]),
+    ]
+  );
+  await pool.execute(
+    "UPDATE categories SET image = ? WHERE slug = 'creatine-amino'",
+    ["/images/creatine/01-main.jpg"]
+  );
+
   // Seed initial data once if empty
   const [userRows] = await pool.execute<RowDataPacket[]>("SELECT COUNT(*) as cnt FROM users");
   if (Number(userRows[0]?.cnt || 0) > 0) return;

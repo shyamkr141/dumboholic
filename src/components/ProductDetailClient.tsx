@@ -128,16 +128,16 @@ export function ProductDetailClient({
             />
           </div>
           {product.images.length > 1 && (
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
               {product.images.map((img, i) => (
                 <button
                   key={`${img}-${i}`}
                   onClick={() => setActiveImage(img)}
-                  className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${
-                    activeImage === img ? "border-[#0D1117]" : "border-[#E5E2DC] opacity-70 hover:opacity-100"
+                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                    activeImage === img ? "border-[#0D1117] scale-105" : "border-[#E5E2DC] opacity-70 hover:opacity-100"
                   }`}
                 >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
+                  <img src={img} alt={`${product.name} view ${i + 1}`} className="w-full h-full object-cover" />
                 </button>
               ))}
             </div>
