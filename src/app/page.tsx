@@ -43,20 +43,20 @@ export default async function HomePage() {
   return (
     <div className="space-y-14 sm:space-y-20">
       {/* 5. Hero Banner */}
-      <section className="relative bg-[#0D1117] text-white overflow-hidden">
+      <section className="relative bg-[#0A0A0A] text-white overflow-hidden">
         <div className="absolute inset-0">
           <img
             src={hero.image}
             alt={hero.title}
             className="w-full h-full object-cover opacity-55"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0D1117] via-[#0D1117]/85 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/85 to-transparent" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-32">
           <div className="max-w-2xl space-y-6 animate-fade-up">
             {hero.badge && (
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wider uppercase">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold tracking-wider uppercase">
                 <Sparkles className="w-3.5 h-3.5" />
                 {hero.badge}
               </span>
@@ -70,7 +70,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href={hero.cta_link || "/shop"}
-                className="px-7 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0D1117] font-bold text-sm inline-flex items-center gap-2 transition-all shadow-lg shadow-amber-500/20"
+                className="px-7 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-[#0A0A0A] font-bold text-sm inline-flex items-center gap-2 transition-all shadow-lg shadow-red-600/30"
               >
                 {hero.cta_text || "Shop Now"}
                 <ArrowRight className="w-4 h-4" />
@@ -101,16 +101,16 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-1">
               Shop By Goal
             </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0D1117]">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A0A0A]">
               Featured Categories
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-sm font-semibold text-[#0D1117] hover:text-amber-700 inline-flex items-center gap-1"
+            className="text-sm font-semibold text-[#0A0A0A] hover:text-red-600 inline-flex items-center gap-1"
           >
             View All <ArrowRight className="w-4 h-4" />
           </Link>
@@ -121,16 +121,16 @@ export default async function HomePage() {
             <Link
               key={cat.id}
               href={`/shop?category=${cat.slug}`}
-              className="group bg-white rounded-2xl border border-[#E5E2DC] p-4 flex flex-col items-center text-center hover:border-amber-500 hover:shadow-lg transition-all"
+              className="group bg-white rounded-2xl border border-[#E4E4E7] p-4 flex flex-col items-center text-center hover:border-red-600 hover:shadow-lg transition-all"
             >
-              <div className="w-24 h-24 rounded-2xl bg-[#FAF9F6] overflow-hidden mb-3">
+              <div className="w-24 h-24 rounded-2xl bg-[#F5F5F7] overflow-hidden mb-3">
                 <img
                   src={cat.image || "/images/whey-isolate.jpg"}
                   alt={cat.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <h3 className="font-display font-bold text-sm text-[#0D1117] group-hover:text-amber-700">
+              <h3 className="font-display font-bold text-sm text-[#0A0A0A] group-hover:text-red-600">
                 {cat.name}
               </h3>
               <p className="text-[11px] text-neutral-500 mt-0.5">
@@ -145,16 +145,16 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-1">
               Athlete Favorites
             </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0D1117]">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A0A0A]">
               Best-Selling Formulas
             </h2>
           </div>
           <Link
             href="/shop?sort=popularity"
-            className="text-sm font-semibold text-[#0D1117] hover:text-amber-700 inline-flex items-center gap-1"
+            className="text-sm font-semibold text-[#0A0A0A] hover:text-red-600 inline-flex items-center gap-1"
           >
             Shop Bestsellers <ArrowRight className="w-4 h-4" />
           </Link>
@@ -168,9 +168,9 @@ export default async function HomePage() {
 
       {/* 9. Special Offers & Discount Banner Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-br from-[#0D1117] via-[#171D26] to-[#1F160C] text-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center border border-white/10">
+        <div className="rounded-3xl bg-gradient-to-br from-[#0A0A0A] via-[#171D26] to-[#1F160C] text-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center border border-white/10">
           <div className="lg:col-span-2 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-600/20 text-red-400 text-xs font-bold uppercase tracking-wider">
               <Zap className="w-3.5 h-3.5" /> Limited Time Stack Offers
             </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl">
@@ -197,7 +197,7 @@ export default async function HomePage() {
           <div className="flex lg:justify-end">
             <Link
               href="/shop"
-              className="px-8 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-[#0D1117] font-bold text-sm inline-flex items-center gap-2 transition-colors shadow-xl"
+              className="px-8 py-4 rounded-2xl bg-red-600 hover:bg-red-500 text-[#0A0A0A] font-bold text-sm inline-flex items-center gap-2 transition-colors shadow-xl"
             >
               Claim Offer & Shop
               <ArrowRight className="w-4 h-4" />
@@ -213,13 +213,13 @@ export default async function HomePage() {
             <p className="text-xs font-bold uppercase tracking-widest text-emerald-700 mb-1">
               Fresh From The Lab
             </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0D1117]">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A0A0A]">
               New Arrivals
             </h2>
           </div>
           <Link
             href="/shop?sort=newest"
-            className="text-sm font-semibold text-[#0D1117] hover:text-amber-700 inline-flex items-center gap-1"
+            className="text-sm font-semibold text-[#0A0A0A] hover:text-red-600 inline-flex items-center gap-1"
           >
             Explore New <ArrowRight className="w-4 h-4" />
           </Link>
@@ -232,13 +232,13 @@ export default async function HomePage() {
       </section>
 
       {/* 11. Why Choose Dumboholic */}
-      <section className="bg-white border-y border-[#E5E2DC] py-16">
+      <section className="bg-white border-y border-[#E4E4E7] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-2">
               The Dumboholic Promise
             </p>
-            <h2 className="font-display font-extrabold text-3xl text-[#0D1117]">
+            <h2 className="font-display font-extrabold text-3xl text-[#0A0A0A]">
               Why 1,20,000+ Athletes Trust Dumboholic
             </h2>
           </div>
@@ -268,12 +268,12 @@ export default async function HomePage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="p-6 rounded-2xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-3"
+                className="p-6 rounded-2xl bg-[#F5F5F7] border border-[#E4E4E7] space-y-3"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#0D1117] text-amber-400 flex items-center justify-center">
+                <div className="w-11 h-11 rounded-xl bg-[#0A0A0A] text-amber-400 flex items-center justify-center">
                   <item.icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-display font-bold text-lg text-[#0D1117]">{item.title}</h3>
+                <h3 className="font-display font-bold text-lg text-[#0A0A0A]">{item.title}</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -285,16 +285,16 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-1">
               Curated Stacks
             </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0D1117]">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A0A0A]">
               Featured Collection
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-sm font-semibold text-[#0D1117] hover:text-amber-700 inline-flex items-center gap-1"
+            className="text-sm font-semibold text-[#0A0A0A] hover:text-red-600 inline-flex items-center gap-1"
           >
             Full Catalog <ArrowRight className="w-4 h-4" />
           </Link>
@@ -309,10 +309,10 @@ export default async function HomePage() {
       {/* 12. Customer Reviews & Testimonials */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">
+          <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-1">
             Verified Buyers
           </p>
-          <h2 className="font-display font-extrabold text-3xl text-[#0D1117]">
+          <h2 className="font-display font-extrabold text-3xl text-[#0A0A0A]">
             Real Results. Real Athletes.
           </h2>
         </div>
@@ -321,19 +321,19 @@ export default async function HomePage() {
           {reviews.map((rev) => (
             <div
               key={rev.id}
-              className="bg-white rounded-2xl border border-[#E5E2DC] p-6 flex flex-col justify-between space-y-4"
+              className="bg-white rounded-2xl border border-[#E4E4E7] p-6 flex flex-col justify-between space-y-4"
             >
               <div className="space-y-3">
                 <div className="flex items-center gap-1">
                   {Array.from({ length: rev.rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-4 h-4 fill-amber-400 text-red-400" />
                   ))}
                 </div>
-                <h3 className="font-display font-bold text-base text-[#0D1117]">{rev.title}</h3>
+                <h3 className="font-display font-bold text-base text-[#0A0A0A]">{rev.title}</h3>
                 <p className="text-sm text-neutral-600 leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
               </div>
-              <div className="pt-4 border-t border-[#F0EDE6] flex items-center justify-between text-xs">
-                <span className="font-bold text-[#0D1117]">{rev.author_name}</span>
+              <div className="pt-4 border-t border-[#E4E4E7] flex items-center justify-between text-xs">
+                <span className="font-bold text-[#0A0A0A]">{rev.author_name}</span>
                 <span className="text-emerald-700 font-semibold inline-flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Verified Purchase
                 </span>
@@ -345,12 +345,12 @@ export default async function HomePage() {
 
       {/* 13. Brand Introduction Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-3xl border border-[#E5E2DC] overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+        <div className="bg-white rounded-3xl border border-[#E4E4E7] overflow-hidden grid grid-cols-1 lg:grid-cols-2">
           <div className="p-8 sm:p-12 flex flex-col justify-center space-y-5">
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-700">
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600">
               Our Story
             </p>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0D1117]">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0A0A0A]">
               Built To Raise The Standard Of Indian Sports Nutrition
             </h2>
             <p className="text-neutral-600 leading-relaxed">
@@ -359,13 +359,13 @@ export default async function HomePage() {
             <div>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0D1117] text-white text-sm font-semibold hover:bg-amber-600 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0A0A0A] text-white text-sm font-semibold hover:bg-red-600 transition-colors"
               >
                 Read Our Story <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
-          <div className="bg-[#0D1117] min-h-[280px] relative">
+          <div className="bg-[#0A0A0A] min-h-[280px] relative">
             <img
               src="/images/hero-banner.jpg"
               alt="Dumboholic Lab Standard"
@@ -377,8 +377,8 @@ export default async function HomePage() {
 
       {/* 14. Newsletter Subscription */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#0D1117] text-white p-8 sm:p-14 text-center space-y-5">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-400">
+        <div className="rounded-3xl bg-[#0A0A0A] text-white p-8 sm:p-14 text-center space-y-5">
+          <p className="text-xs font-bold uppercase tracking-widest text-red-400">
             Dumboholic Insider Club
           </p>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl">
@@ -395,10 +395,10 @@ export default async function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">
+            <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-1">
               Community
             </p>
-            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0D1117]">
+            <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-[#0A0A0A]">
               Train With @dumboholic.in
             </h2>
           </div>
@@ -406,7 +406,7 @@ export default async function HomePage() {
             href="https://instagram.com"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0D1117] hover:text-amber-700"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A0A0A] hover:text-red-600"
           >
             <Camera className="w-4 h-4" /> Follow Us
           </a>
@@ -414,14 +414,14 @@ export default async function HomePage() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
           {[
             { src: "/images/whey-isolate.jpg", label: "Morning Isolate Shake" },
-            { src: "/images/pre-workout.jpg", label: "Heavy Pull Day Fuel" },
+            { src: "/images/pre-workout/03-watermelon-shaker.jpg", label: "Dumbbell Charge Pump" },
             { src: "/images/creatine/02-lifestyle.jpg", label: "Daily 3g Strength Stack" },
             { src: "/images/vitamins.jpg", label: "Nighttime Recovery" },
           ].map((post) => (
             <Link
               key={post.label}
               href="/shop"
-              className="group relative aspect-square rounded-2xl overflow-hidden bg-[#F3F1EC] border border-[#E5E2DC]"
+              className="group relative aspect-square rounded-2xl overflow-hidden bg-[#ECECEF] border border-[#E4E4E7]"
             >
               <img
                 src={post.src}

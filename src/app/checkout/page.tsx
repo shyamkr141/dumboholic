@@ -237,7 +237,7 @@ function CheckoutContent() {
         <h1 className="font-display font-extrabold text-2xl">Your cart is empty</h1>
         <Link
           href="/shop"
-          className="inline-block px-6 py-3 rounded-xl bg-[#0D1117] text-white text-sm font-semibold"
+          className="inline-block px-6 py-3 rounded-xl bg-[#0A0A0A] text-white text-sm font-semibold"
         >
           Browse Products
         </Link>
@@ -247,14 +247,14 @@ function CheckoutContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <h1 className="font-display font-extrabold text-3xl text-[#0D1117] mb-8">Secure Checkout</h1>
+      <h1 className="font-display font-extrabold text-3xl text-[#0A0A0A] mb-8">Secure Checkout</h1>
 
       <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Left: Shipping & Payment */}
         <div className="lg:col-span-2 space-y-6">
           {/* Customer & Shipping */}
-          <div className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-8 space-y-5">
-            <h2 className="font-display font-bold text-xl text-[#0D1117]">
+          <div className="bg-white rounded-2xl border border-[#E4E4E7] p-6 sm:p-8 space-y-5">
+            <h2 className="font-display font-bold text-xl text-[#0A0A0A]">
               1. Contact & Shipping Address
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -264,7 +264,7 @@ function CheckoutContent() {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
               <div>
@@ -274,7 +274,7 @@ function CheckoutContent() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
               <div>
@@ -284,7 +284,7 @@ function CheckoutContent() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
               <div>
@@ -295,7 +295,7 @@ function CheckoutContent() {
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value)}
                   placeholder="400050"
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -305,7 +305,7 @@ function CheckoutContent() {
                   value={line1}
                   onChange={(e) => setLine1(e.target.value)}
                   placeholder="House/Flat No., Building, Street"
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -313,7 +313,7 @@ function CheckoutContent() {
                 <input
                   value={line2}
                   onChange={(e) => setLine2(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
               <div>
@@ -322,7 +322,7 @@ function CheckoutContent() {
                   required
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
               <div>
@@ -331,21 +331,21 @@ function CheckoutContent() {
                   required
                   value={stateName}
                   onChange={(e) => setStateName(e.target.value)}
-                  className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
             </div>
           </div>
 
           {/* Payment Method */}
-          <div className="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-8 space-y-4">
-            <h2 className="font-display font-bold text-xl text-[#0D1117]">2. Payment Method</h2>
+          <div className="bg-white rounded-2xl border border-[#E4E4E7] p-6 sm:p-8 space-y-4">
+            <h2 className="font-display font-bold text-xl text-[#0A0A0A]">2. Payment Method</h2>
             <div className="space-y-3">
               <label
                 className={`flex items-start gap-4 p-4 rounded-2xl border cursor-pointer transition-all ${
                   paymentMethod === "razorpay"
-                    ? "border-[#0D1117] bg-[#FAF9F6]"
-                    : "border-[#E5E2DC]"
+                    ? "border-[#0A0A0A] bg-[#F5F5F7]"
+                    : "border-[#E4E4E7]"
                 }`}
               >
                 <input
@@ -353,11 +353,11 @@ function CheckoutContent() {
                   name="paymentMethod"
                   checked={paymentMethod === "razorpay"}
                   onChange={() => setPaymentMethod("razorpay")}
-                  className="mt-1 accent-[#0D1117]"
+                  className="mt-1 accent-[#0A0A0A]"
                 />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-display font-bold text-sm text-[#0D1117]">
+                    <span className="font-display font-bold text-sm text-[#0A0A0A]">
                       Razorpay Secure (UPI, Cards, NetBanking, Wallets)
                     </span>
                     <ShieldCheck className="w-5 h-5 text-emerald-600" />
@@ -370,7 +370,7 @@ function CheckoutContent() {
 
               <label
                 className={`flex items-start gap-4 p-4 rounded-2xl border cursor-pointer transition-all ${
-                  paymentMethod === "cod" ? "border-[#0D1117] bg-[#FAF9F6]" : "border-[#E5E2DC]"
+                  paymentMethod === "cod" ? "border-[#0A0A0A] bg-[#F5F5F7]" : "border-[#E4E4E7]"
                 }`}
               >
                 <input
@@ -378,14 +378,14 @@ function CheckoutContent() {
                   name="paymentMethod"
                   checked={paymentMethod === "cod"}
                   onChange={() => setPaymentMethod("cod")}
-                  className="mt-1 accent-[#0D1117]"
+                  className="mt-1 accent-[#0A0A0A]"
                 />
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-display font-bold text-sm text-[#0D1117]">
+                    <span className="font-display font-bold text-sm text-[#0A0A0A]">
                       Cash on Delivery (COD)
                     </span>
-                    <Truck className="w-5 h-5 text-amber-600" />
+                    <Truck className="w-5 h-5 text-red-600" />
                   </div>
                   <p className="text-xs text-neutral-500 mt-1">
                     Pay via cash or UPI QR at your doorstep upon delivery.
@@ -403,18 +403,18 @@ function CheckoutContent() {
         </div>
 
         {/* Right: Order Summary */}
-        <div className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-5 h-fit">
-          <h2 className="font-display font-bold text-xl text-[#0D1117]">Order Summary</h2>
+        <div className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-5 h-fit">
+          <h2 className="font-display font-bold text-xl text-[#0A0A0A]">Order Summary</h2>
           <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
             {cart.map((item) => (
               <div key={`${item.product_id}-${item.variant}`} className="flex items-center gap-3 text-sm">
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-12 h-12 rounded-lg object-cover bg-[#FAF9F6]"
+                  className="w-12 h-12 rounded-lg object-cover bg-[#F5F5F7]"
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="font-semibold text-[#0D1117] truncate">{item.name}</p>
+                  <p className="font-semibold text-[#0A0A0A] truncate">{item.name}</p>
                   <p className="text-xs text-neutral-500">
                     {item.variant} × {item.quantity}
                   </p>
@@ -426,7 +426,7 @@ function CheckoutContent() {
             ))}
           </div>
 
-          <div className="flex gap-2 pt-3 border-t border-[#F0EDE6]">
+          <div className="flex gap-2 pt-3 border-t border-[#E4E4E7]">
             <div className="relative flex-1">
               <Tag className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -434,20 +434,20 @@ function CheckoutContent() {
                 value={coupon}
                 onChange={(e) => setCoupon(e.target.value)}
                 placeholder="Coupon code"
-                className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#E5E2DC] text-xs font-mono uppercase outline-none"
+                className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#E4E4E7] text-xs font-mono uppercase outline-none"
               />
             </div>
             <button
               type="button"
               onClick={() => validateCoupon(coupon)}
-              className="px-4 h-10 rounded-xl bg-[#0D1117] text-white text-xs font-semibold"
+              className="px-4 h-10 rounded-xl bg-[#0A0A0A] text-white text-xs font-semibold"
             >
               Apply
             </button>
           </div>
           {couponError && <p className="text-xs text-rose-600">{couponError}</p>}
 
-          <div className="space-y-2 text-sm pt-2 border-t border-[#F0EDE6]">
+          <div className="space-y-2 text-sm pt-2 border-t border-[#E4E4E7]">
             <div className="flex justify-between">
               <span className="text-neutral-600">Subtotal</span>
               <span className="font-semibold tabular-nums">₹{subtotal.toLocaleString("en-IN")}</span>
@@ -464,7 +464,7 @@ function CheckoutContent() {
                 {shipping === 0 ? <span className="text-emerald-700">FREE</span> : `₹${shipping}`}
               </span>
             </div>
-            <div className="flex justify-between pt-3 border-t border-[#E5E2DC] font-display font-extrabold text-lg">
+            <div className="flex justify-between pt-3 border-t border-[#E4E4E7] font-display font-extrabold text-lg">
               <span>Total Payable</span>
               <span className="tabular-nums">₹{total.toLocaleString("en-IN")}</span>
             </div>
@@ -473,7 +473,7 @@ function CheckoutContent() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0D1117] font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full py-4 rounded-xl bg-red-600 hover:bg-red-500 text-[#0A0A0A] font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <Lock className="w-4 h-4" />
             {loading
@@ -490,7 +490,7 @@ function CheckoutContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="fixed inset-0 bg-black/65 backdrop-blur-xs" />
           <div className="relative bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl z-10 animate-fade-up">
-            <div className="bg-[#0D1117] text-white p-6 flex items-center justify-between">
+            <div className="bg-[#0A0A0A] text-white p-6 flex items-center justify-between">
               <div>
                 <p className="text-[11px] uppercase tracking-widest text-amber-400 font-bold">
                   Razorpay Trusted Business
@@ -524,8 +524,8 @@ function CheckoutContent() {
                     onClick={() => setRzpChannel(ch.id as "upi" | "card" | "netbanking")}
                     className={`p-3 rounded-xl border text-xs font-bold flex flex-col items-center gap-1.5 transition-all ${
                       rzpChannel === ch.id
-                        ? "border-[#0D1117] bg-[#FAF9F6] text-[#0D1117]"
-                        : "border-[#E5E2DC] text-neutral-500"
+                        ? "border-[#0A0A0A] bg-[#F5F5F7] text-[#0A0A0A]"
+                        : "border-[#E4E4E7] text-neutral-500"
                     }`}
                   >
                     <ch.icon className="w-4 h-4" />
@@ -542,7 +542,7 @@ function CheckoutContent() {
                   <input
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm font-mono outline-none focus:border-amber-500"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm font-mono outline-none focus:border-red-600"
                   />
                 </div>
               )}
@@ -551,23 +551,23 @@ function CheckoutContent() {
                 <div className="space-y-3 text-xs">
                   <input
                     defaultValue="4242 •••• •••• 4242"
-                    className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm font-mono outline-none"
+                    className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm font-mono outline-none"
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <input
                       defaultValue="12/29"
-                      className="h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm font-mono outline-none"
+                      className="h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm font-mono outline-none"
                     />
                     <input
                       defaultValue="842"
-                      className="h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm font-mono outline-none"
+                      className="h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm font-mono outline-none"
                     />
                   </div>
                 </div>
               )}
 
               {rzpChannel === "netbanking" && (
-                <select className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none">
+                <select className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none">
                   <option>HDFC Bank</option>
                   <option>ICICI Bank</option>
                   <option>State Bank of India</option>

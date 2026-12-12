@@ -3,13 +3,13 @@ import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0D1117] text-neutral-300 border-t border-white/10 mt-16">
+    <footer className="bg-[#0A0A0A] text-neutral-300 border-t border-white/10 mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
         {/* Brand Column */}
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-amber-500 flex items-center justify-center">
-              <span className="font-display font-black text-[#0D1117] text-lg">D</span>
+            <div className="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center">
+              <span className="font-display font-black text-[#0A0A0A] text-lg">D</span>
             </div>
             <div>
               <p className="font-display font-extrabold text-white tracking-tight text-lg leading-none">
@@ -82,7 +82,7 @@ export function Footer() {
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
               href="/contact"
-              className="px-4 py-2 rounded-lg bg-white/10 hover:bg-amber-500 hover:text-[#0D1117] text-xs font-semibold text-white transition-colors"
+              className="px-4 py-2 rounded-lg bg-white/10 hover:bg-red-600 hover:text-[#0A0A0A] text-xs font-semibold text-white transition-colors"
             >
               Contact Support
             </Link>

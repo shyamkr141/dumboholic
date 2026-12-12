@@ -46,8 +46,8 @@ function TrackOrderContent() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 space-y-8">
       <div className="text-center space-y-2">
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-700">Live Status</p>
-        <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0D1117]">
+        <p className="text-xs font-bold uppercase tracking-widest text-red-600">Live Status</p>
+        <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0A0A0A]">
           Track Your Dumboholic Order
         </h1>
         <p className="text-sm text-neutral-500">
@@ -60,14 +60,14 @@ function TrackOrderContent() {
           e.preventDefault();
           track();
         }}
-        className="bg-white rounded-2xl border border-[#E5E2DC] p-6 grid grid-cols-1 sm:grid-cols-3 gap-3"
+        className="bg-white rounded-2xl border border-[#E4E4E7] p-6 grid grid-cols-1 sm:grid-cols-3 gap-3"
       >
         <input
           required
           value={orderNumber}
           onChange={(e) => setOrderNumber(e.target.value)}
           placeholder="Order ID (DH-2026-1001)"
-          className="h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm font-mono outline-none focus:border-amber-500"
+          className="h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm font-mono outline-none focus:border-red-600"
         />
         <input
           type="email"
@@ -75,12 +75,12 @@ function TrackOrderContent() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email address"
-          className="h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+          className="h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
         />
         <button
           type="submit"
           disabled={loading}
-          className="h-11 rounded-xl bg-[#0D1117] hover:bg-amber-600 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
+          className="h-11 rounded-xl bg-[#0A0A0A] hover:bg-red-600 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors"
         >
           <Search className="w-4 h-4" />
           {loading ? "Checking..." : "Track Order"}
@@ -94,10 +94,10 @@ function TrackOrderContent() {
       )}
 
       {order && (
-        <div className="bg-white rounded-3xl border border-[#E5E2DC] p-6 sm:p-8 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#F0EDE6]">
+        <div className="bg-white rounded-3xl border border-[#E4E4E7] p-6 sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
             <div>
-              <p className="font-mono font-bold text-lg text-[#0D1117]">{order.order_number}</p>
+              <p className="font-mono font-bold text-lg text-[#0A0A0A]">{order.order_number}</p>
               <p className="text-xs text-neutral-500">{order.tracking_note}</p>
             </div>
             <span className="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
@@ -112,7 +112,7 @@ function TrackOrderContent() {
                 <div
                   key={st}
                   className={`p-3 rounded-xl border text-center space-y-1.5 ${
-                    done ? "border-emerald-500 bg-emerald-50/50" : "border-[#E5E2DC] opacity-50"
+                    done ? "border-emerald-500 bg-emerald-50/50" : "border-[#E4E4E7] opacity-50"
                   }`}
                 >
                   {done ? (
@@ -122,7 +122,7 @@ function TrackOrderContent() {
                   ) : (
                     <Package className="w-5 h-5 text-neutral-400 mx-auto" />
                   )}
-                  <p className="text-xs font-bold text-[#0D1117]">{st}</p>
+                  <p className="text-xs font-bold text-[#0A0A0A]">{st}</p>
                 </div>
               );
             })}

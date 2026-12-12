@@ -30,8 +30,8 @@ export default function ContactPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
       <div className="text-center max-w-xl mx-auto space-y-2">
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-700">Get In Touch</p>
-        <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0D1117]">
+        <p className="text-xs font-bold uppercase tracking-widest text-red-600">Get In Touch</p>
+        <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0A0A0A]">
           Contact Dumboholic Support
         </h1>
         <p className="text-sm text-neutral-600">
@@ -46,10 +46,10 @@ export default function ContactPage() {
             { icon: Phone, title: "Phone", val: "+91 98201 11223" },
             { icon: Mail, title: "Email", val: "support@dumboholic.in" },
           ].map((c) => (
-            <div key={c.title} className="bg-white rounded-2xl border border-[#E5E2DC] p-5 flex items-start gap-3">
-              <c.icon className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div key={c.title} className="bg-white rounded-2xl border border-[#E4E4E7] p-5 flex items-start gap-3">
+              <c.icon className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-sm text-[#0D1117]">{c.title}</p>
+                <p className="font-bold text-sm text-[#0A0A0A]">{c.title}</p>
                 <p className="text-xs text-neutral-600 mt-0.5">{c.val}</p>
               </div>
             </div>
@@ -58,7 +58,7 @@ export default function ContactPage() {
 
         <form
           onSubmit={handleSubmit}
-          className="md:col-span-2 bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-8 space-y-4"
+          className="md:col-span-2 bg-white rounded-2xl border border-[#E4E4E7] p-6 sm:p-8 space-y-4"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input
@@ -66,7 +66,7 @@ export default function ContactPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your Name"
-              className="h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+              className="h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
             />
             <input
               type="email"
@@ -74,7 +74,7 @@ export default function ContactPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email Address"
-              className="h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+              className="h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
             />
           </div>
           <input
@@ -82,7 +82,7 @@ export default function ContactPage() {
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="Subject"
-            className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+            className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
           />
           <textarea
             required
@@ -90,7 +90,7 @@ export default function ContactPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="How can we help?"
-            className="w-full p-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+            className="w-full p-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
           />
           {sent && (
             <p className="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1.5">
@@ -99,7 +99,7 @@ export default function ContactPage() {
           )}
           <button
             type="submit"
-            className="px-7 py-3 rounded-xl bg-[#0D1117] hover:bg-amber-600 text-white font-bold text-sm transition-colors"
+            className="px-7 py-3 rounded-xl bg-[#0A0A0A] hover:bg-red-600 text-white font-bold text-sm transition-colors"
           >
             Send Message
           </button>

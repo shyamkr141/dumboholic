@@ -59,9 +59,9 @@ export default function LoginPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-14">
-      <div className="bg-white rounded-3xl border border-[#E5E2DC] p-7 sm:p-9 space-y-6 shadow-sm">
+      <div className="bg-white rounded-3xl border border-[#E4E4E7] p-7 sm:p-9 space-y-6 shadow-sm">
         <div className="text-center space-y-1">
-          <h1 className="font-display font-extrabold text-2xl text-[#0D1117]">
+          <h1 className="font-display font-extrabold text-2xl text-[#0A0A0A]">
             {mode === "login"
               ? "Welcome Back"
               : mode === "signup"
@@ -73,7 +73,7 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 p-1 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] text-xs font-bold">
+        <div className="grid grid-cols-2 p-1 rounded-xl bg-[#F5F5F7] border border-[#E4E4E7] text-xs font-bold">
           <button
             type="button"
             onClick={() => {
@@ -81,7 +81,7 @@ export default function LoginPage() {
               setError("");
             }}
             className={`py-2 rounded-lg transition-colors ${
-              mode === "login" ? "bg-[#0D1117] text-white" : "text-neutral-600"
+              mode === "login" ? "bg-[#0A0A0A] text-white" : "text-neutral-600"
             }`}
           >
             Login
@@ -93,7 +93,7 @@ export default function LoginPage() {
               setError("");
             }}
             className={`py-2 rounded-lg transition-colors ${
-              mode === "signup" ? "bg-[#0D1117] text-white" : "text-neutral-600"
+              mode === "signup" ? "bg-[#0A0A0A] text-white" : "text-neutral-600"
             }`}
           >
             Sign Up
@@ -110,7 +110,7 @@ export default function LoginPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full Name"
-                  className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
               <div className="relative">
@@ -119,7 +119,7 @@ export default function LoginPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Phone Number (+91)"
-                  className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                  className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
                 />
               </div>
             </>
@@ -133,7 +133,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email Address"
-              className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+              className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
             />
           </div>
 
@@ -146,7 +146,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password"
-                className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+                className="w-full h-11 pl-10 pr-4 rounded-xl border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
               />
             </div>
           )}
@@ -156,7 +156,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setMode("forgot")}
-                className="text-xs font-semibold text-amber-700 hover:underline"
+                className="text-xs font-semibold text-red-600 hover:underline"
               >
                 Forgot Password?
               </button>
@@ -169,7 +169,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 rounded-xl bg-[#0D1117] hover:bg-amber-600 text-white font-bold text-sm transition-colors cursor-pointer"
+            className="w-full py-3.5 rounded-xl bg-[#0A0A0A] hover:bg-red-600 text-white font-bold text-sm transition-colors cursor-pointer"
           >
             {loading
               ? "Please wait..."

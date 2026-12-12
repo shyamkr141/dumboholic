@@ -108,7 +108,7 @@ function AccountContent() {
         <h1 className="font-display font-extrabold text-2xl">Sign in to view your account</h1>
         <Link
           href="/login"
-          className="inline-block px-6 py-3 rounded-xl bg-[#0D1117] text-white text-sm font-semibold"
+          className="inline-block px-6 py-3 rounded-xl bg-[#0A0A0A] text-white text-sm font-semibold"
         >
           Go to Login
         </Link>
@@ -118,10 +118,10 @@ function AccountContent() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5E2DC]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E4E7]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-700">My Account</p>
-          <h1 className="font-display font-extrabold text-3xl text-[#0D1117]">
+          <p className="text-xs font-bold uppercase tracking-widest text-red-600">My Account</p>
+          <h1 className="font-display font-extrabold text-3xl text-[#0A0A0A]">
             Hello, {user.name}
           </h1>
           <p className="text-sm text-neutral-500">{user.email}</p>
@@ -130,14 +130,14 @@ function AccountContent() {
           {user.role === "admin" && (
             <Link
               href="/admin"
-              className="px-4 py-2.5 rounded-xl bg-amber-500 text-[#0D1117] text-xs font-bold inline-flex items-center gap-1.5"
+              className="px-4 py-2.5 rounded-xl bg-red-600 text-[#0A0A0A] text-xs font-bold inline-flex items-center gap-1.5"
             >
               <ShieldCheck className="w-4 h-4" /> Open Admin Dashboard
             </Link>
           )}
           <button
             onClick={handleLogout}
-            className="px-4 py-2.5 rounded-xl border border-[#E5E2DC] bg-white hover:bg-[#FAF9F6] text-xs font-semibold inline-flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl border border-[#E4E4E7] bg-white hover:bg-[#F5F5F7] text-xs font-semibold inline-flex items-center gap-1.5"
           >
             <LogOut className="w-4 h-4" /> Logout
           </button>
@@ -156,8 +156,8 @@ function AccountContent() {
             onClick={() => setTab(t.id)}
             className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors ${
               tab === t.id
-                ? "bg-[#0D1117] text-white"
-                : "bg-white border border-[#E5E2DC] text-neutral-700 hover:bg-[#FAF9F6]"
+                ? "bg-[#0A0A0A] text-white"
+                : "bg-white border border-[#E4E4E7] text-neutral-700 hover:bg-[#F5F5F7]"
             }`}
           >
             <t.icon className="w-4 h-4" />
@@ -169,11 +169,11 @@ function AccountContent() {
       {tab === "orders" && (
         <div className="space-y-4">
           {orders.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-[#E5E2DC] p-10 text-center space-y-3">
+            <div className="bg-white rounded-2xl border border-[#E4E4E7] p-10 text-center space-y-3">
               <p className="font-display font-bold text-lg">No orders yet</p>
               <Link
                 href="/shop"
-                className="inline-block px-5 py-2.5 rounded-xl bg-[#0D1117] text-white text-xs font-semibold"
+                className="inline-block px-5 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-semibold"
               >
                 Start Shopping
               </Link>
@@ -182,11 +182,11 @@ function AccountContent() {
             orders.map((ord) => (
               <div
                 key={ord.id}
-                className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-4"
+                className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-4"
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#F0EDE6]">
+                <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-[#E4E4E7]">
                   <div>
-                    <span className="font-mono font-bold text-sm text-[#0D1117]">
+                    <span className="font-mono font-bold text-sm text-[#0A0A0A]">
                       {ord.order_number}
                     </span>
                     <p className="text-xs text-neutral-500">
@@ -194,7 +194,7 @@ function AccountContent() {
                     </p>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">
+                    <span className="px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold">
                       {ord.status}
                     </span>
                     <span className="font-display font-extrabold text-base tabular-nums">
@@ -207,7 +207,7 @@ function AccountContent() {
                   {ord.items.map((it, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1.5 rounded-lg bg-[#FAF9F6] text-xs font-medium text-[#0D1117]"
+                      className="px-3 py-1.5 rounded-lg bg-[#F5F5F7] text-xs font-medium text-[#0A0A0A]"
                     >
                       {it.name} ({it.variant}) × {it.quantity}
                     </span>
@@ -225,10 +225,10 @@ function AccountContent() {
             {addresses.map((addr) => (
               <div
                 key={addr.id}
-                className="bg-white rounded-2xl border border-[#E5E2DC] p-5 flex justify-between items-start"
+                className="bg-white rounded-2xl border border-[#E4E4E7] p-5 flex justify-between items-start"
               >
                 <div className="text-sm space-y-1">
-                  <p className="font-bold text-[#0D1117]">{addr.full_name}</p>
+                  <p className="font-bold text-[#0A0A0A]">{addr.full_name}</p>
                   <p className="text-neutral-600">{addr.line1}</p>
                   {addr.line2 && <p className="text-neutral-600">{addr.line2}</p>}
                   <p className="text-neutral-600">
@@ -248,10 +248,10 @@ function AccountContent() {
 
           <form
             onSubmit={handleAddAddress}
-            className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-3 h-fit"
+            className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3 h-fit"
           >
             <h3 className="font-display font-bold text-base flex items-center gap-2">
-              <Plus className="w-4 h-4 text-amber-600" /> Add New Address
+              <Plus className="w-4 h-4 text-red-600" /> Add New Address
             </h3>
             <div className="grid grid-cols-2 gap-3">
               <input
@@ -259,47 +259,47 @@ function AccountContent() {
                 placeholder="Full Name"
                 value={newAddr.full_name}
                 onChange={(e) => setNewAddr({ ...newAddr, full_name: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
               <input
                 required
                 placeholder="Phone"
                 value={newAddr.phone}
                 onChange={(e) => setNewAddr({ ...newAddr, phone: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
               <input
                 required
                 placeholder="Address Line 1"
                 value={newAddr.line1}
                 onChange={(e) => setNewAddr({ ...newAddr, line1: e.target.value })}
-                className="col-span-2 h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="col-span-2 h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
               <input
                 required
                 placeholder="City"
                 value={newAddr.city}
                 onChange={(e) => setNewAddr({ ...newAddr, city: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
               <input
                 required
                 placeholder="State"
                 value={newAddr.state}
                 onChange={(e) => setNewAddr({ ...newAddr, state: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
               <input
                 required
                 placeholder="PIN Code"
                 value={newAddr.pincode}
                 onChange={(e) => setNewAddr({ ...newAddr, pincode: e.target.value })}
-                className="col-span-2 h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="col-span-2 h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
             </div>
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-[#0D1117] text-white text-xs font-bold"
+              className="w-full py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-bold"
             >
               Save Address
             </button>
@@ -320,7 +320,7 @@ function AccountContent() {
       {tab === "profile" && (
         <form
           onSubmit={handleProfileSave}
-          className="bg-white rounded-2xl border border-[#E5E2DC] p-6 max-w-md space-y-4"
+          className="bg-white rounded-2xl border border-[#E4E4E7] p-6 max-w-md space-y-4"
         >
           <h3 className="font-display font-bold text-lg">Profile Details</h3>
           <div>
@@ -329,7 +329,7 @@ function AccountContent() {
               required
               value={profileName}
               onChange={(e) => setProfileName(e.target.value)}
-              className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
           </div>
           <div>
@@ -337,12 +337,12 @@ function AccountContent() {
             <input
               value={profilePhone}
               onChange={(e) => setProfilePhone(e.target.value)}
-              className="w-full h-11 px-3.5 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full h-11 px-3.5 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
           </div>
           <button
             type="submit"
-            className="px-6 py-3 rounded-xl bg-[#0D1117] text-white text-sm font-semibold"
+            className="px-6 py-3 rounded-xl bg-[#0A0A0A] text-white text-sm font-semibold"
           >
             Save Changes
           </button>

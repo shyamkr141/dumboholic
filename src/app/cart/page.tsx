@@ -38,16 +38,16 @@ export default function CartPage() {
   if (cart.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-4 py-24 text-center space-y-5">
-        <div className="w-20 h-20 rounded-full bg-white border border-[#E5E2DC] flex items-center justify-center mx-auto">
+        <div className="w-20 h-20 rounded-full bg-white border border-[#E4E4E7] flex items-center justify-center mx-auto">
           <ShoppingBag className="w-9 h-9 text-neutral-400" />
         </div>
-        <h1 className="font-display font-extrabold text-3xl text-[#0D1117]">Your Cart is Empty</h1>
+        <h1 className="font-display font-extrabold text-3xl text-[#0A0A0A]">Your Cart is Empty</h1>
         <p className="text-neutral-500">
           Add whey protein, pre-workouts, or daily wellness stacks to get started.
         </p>
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0D1117] text-white font-semibold text-sm hover:bg-amber-600 transition-colors"
+          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#0A0A0A] text-white font-semibold text-sm hover:bg-red-600 transition-colors"
         >
           Continue Shopping <ArrowRight className="w-4 h-4" />
         </Link>
@@ -57,7 +57,7 @@ export default function CartPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="font-display font-extrabold text-3xl text-[#0D1117] mb-8">Shopping Cart</h1>
+      <h1 className="font-display font-extrabold text-3xl text-[#0A0A0A] mb-8">Shopping Cart</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Items List */}
@@ -65,47 +65,47 @@ export default function CartPage() {
           {cart.map((item) => (
             <div
               key={`${item.product_id}-${item.variant}`}
-              className="bg-white rounded-2xl border border-[#E5E2DC] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6"
+              className="bg-white rounded-2xl border border-[#E4E4E7] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6"
             >
               <div className="flex items-center gap-4 flex-1 min-w-0">
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover bg-[#FAF9F6] shrink-0"
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover bg-[#F5F5F7] shrink-0"
                 />
                 <div className="flex-1 min-w-0">
                   <Link
                     href={`/product/${item.slug}`}
-                    className="font-display font-bold text-sm sm:text-base text-[#0D1117] hover:text-amber-700 line-clamp-2"
+                    className="font-display font-bold text-sm sm:text-base text-[#0A0A0A] hover:text-red-600 line-clamp-2"
                   >
                     {item.name}
                   </Link>
                   <p className="text-xs text-neutral-500 mt-0.5">{item.variant}</p>
-                  <p className="font-bold text-sm text-[#0D1117] mt-1.5 tabular-nums">
+                  <p className="font-bold text-sm text-[#0A0A0A] mt-1.5 tabular-nums">
                     ₹{item.price.toLocaleString("en-IN")} each
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F0EDE6]">
-                <div className="inline-flex items-center border border-[#E5E2DC] rounded-xl">
+              <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#E4E4E7]">
+                <div className="inline-flex items-center border border-[#E4E4E7] rounded-xl">
                   <button
                     onClick={() => updateCartQty(item.product_id, item.variant, item.quantity - 1)}
-                    className="p-2 hover:bg-[#FAF9F6]"
+                    className="p-2 hover:bg-[#F5F5F7]"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
                   <span className="px-3 text-sm font-bold tabular-nums">{item.quantity}</span>
                   <button
                     onClick={() => updateCartQty(item.product_id, item.variant, item.quantity + 1)}
-                    className="p-2 hover:bg-[#FAF9F6]"
+                    className="p-2 hover:bg-[#F5F5F7]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <p className="font-display font-extrabold text-base text-[#0D1117] sm:w-24 text-right tabular-nums">
+                  <p className="font-display font-extrabold text-base text-[#0A0A0A] sm:w-24 text-right tabular-nums">
                     ₹{(item.price * item.quantity).toLocaleString("en-IN")}
                   </p>
 
@@ -123,8 +123,8 @@ export default function CartPage() {
         </div>
 
         {/* Summary */}
-        <div className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-5 h-fit">
-          <h2 className="font-display font-bold text-xl text-[#0D1117]">Order Summary</h2>
+        <div className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-5 h-fit">
+          <h2 className="font-display font-bold text-xl text-[#0A0A0A]">Order Summary</h2>
 
           <form onSubmit={applyCoupon} className="flex gap-2">
             <div className="relative flex-1">
@@ -134,12 +134,12 @@ export default function CartPage() {
                 value={coupon}
                 onChange={(e) => setCoupon(e.target.value)}
                 placeholder="Coupon (e.g. DUMBO10)"
-                className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#E5E2DC] text-xs font-mono uppercase outline-none focus:border-amber-500"
+                className="w-full h-10 pl-9 pr-3 rounded-xl border border-[#E4E4E7] text-xs font-mono uppercase outline-none focus:border-red-600"
               />
             </div>
             <button
               type="submit"
-              className="px-4 h-10 rounded-xl bg-[#0D1117] text-white text-xs font-semibold hover:bg-amber-600 transition-colors"
+              className="px-4 h-10 rounded-xl bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-red-600 transition-colors"
             >
               Apply
             </button>
@@ -150,7 +150,7 @@ export default function CartPage() {
             </p>
           )}
 
-          <div className="space-y-2.5 text-sm pt-2 border-t border-[#F0EDE6]">
+          <div className="space-y-2.5 text-sm pt-2 border-t border-[#E4E4E7]">
             <div className="flex justify-between">
               <span className="text-neutral-600">Subtotal</span>
               <span className="font-semibold tabular-nums">₹{subtotal.toLocaleString("en-IN")}</span>
@@ -167,7 +167,7 @@ export default function CartPage() {
                 {shipping === 0 ? <span className="text-emerald-700">FREE</span> : `₹${shipping}`}
               </span>
             </div>
-            <div className="flex justify-between pt-3 border-t border-[#E5E2DC] text-base font-display font-extrabold">
+            <div className="flex justify-between pt-3 border-t border-[#E4E4E7] text-base font-display font-extrabold">
               <span>Total</span>
               <span className="tabular-nums">₹{total.toLocaleString("en-IN")}</span>
             </div>
@@ -175,7 +175,7 @@ export default function CartPage() {
 
           <Link
             href={appliedCode ? `/checkout?coupon=${appliedCode}` : "/checkout"}
-            className="w-full py-3.5 rounded-xl bg-[#0D1117] hover:bg-amber-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
+            className="w-full py-3.5 rounded-xl bg-[#0A0A0A] hover:bg-red-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors"
           >
             Proceed to Checkout <ArrowRight className="w-4 h-4" />
           </Link>

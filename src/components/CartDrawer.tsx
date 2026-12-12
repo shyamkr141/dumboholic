@@ -21,14 +21,14 @@ export function CartDrawer() {
       />
       <aside className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10 animate-fade-up">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[#E5E2DC] flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-[#E4E4E7] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-5 h-5 text-amber-600" />
-            <h2 className="font-display font-bold text-lg text-[#0D1117]">Your Cart</h2>
+            <ShoppingBag className="w-5 h-5 text-red-600" />
+            <h2 className="font-display font-bold text-lg text-[#0A0A0A]">Your Cart</h2>
           </div>
           <button
             onClick={() => setCartOpen(false)}
-            className="p-2 rounded-full hover:bg-[#F3F1EC] text-neutral-600"
+            className="p-2 rounded-full hover:bg-[#ECECEF] text-neutral-600"
             aria-label="Close Cart"
           >
             <X className="w-5 h-5" />
@@ -36,7 +36,7 @@ export function CartDrawer() {
         </div>
 
         {/* Free Shipping Progress */}
-        <div className="px-6 py-3 bg-[#FAF9F6] border-b border-[#E5E2DC]">
+        <div className="px-6 py-3 bg-[#F5F5F7] border-b border-[#E4E4E7]">
           <div className="flex items-center gap-2 text-xs font-medium text-neutral-700 mb-1.5">
             <Truck className="w-4 h-4 text-emerald-600" />
             {remaining === 0 ? (
@@ -45,11 +45,11 @@ export function CartDrawer() {
               </span>
             ) : (
               <span>
-                Add <strong className="text-[#0D1117]">₹{remaining.toLocaleString("en-IN")}</strong> more for FREE shipping
+                Add <strong className="text-[#0A0A0A]">₹{remaining.toLocaleString("en-IN")}</strong> more for FREE shipping
               </span>
             )}
           </div>
-          <div className="w-full h-1.5 bg-[#E5E2DC] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-[#E4E4E7] rounded-full overflow-hidden">
             <div
               className="h-full bg-emerald-600 transition-all duration-300"
               style={{ width: `${progress}%` }}
@@ -61,17 +61,17 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {cart.length === 0 ? (
             <div className="text-center py-16 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#F3F1EC] flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-[#ECECEF] flex items-center justify-center mx-auto">
                 <ShoppingBag className="w-7 h-7 text-neutral-400" />
               </div>
-              <p className="font-display font-bold text-lg text-[#0D1117]">Your cart is empty</p>
+              <p className="font-display font-bold text-lg text-[#0A0A0A]">Your cart is empty</p>
               <p className="text-sm text-neutral-500">
                 Explore our lab-tested whey isolates, pre-workouts & daily recovery stacks.
               </p>
               <Link
                 href="/shop"
                 onClick={() => setCartOpen(false)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0D1117] text-white text-sm font-semibold"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-sm font-semibold"
               >
                 Browse Products
               </Link>
@@ -80,31 +80,31 @@ export function CartDrawer() {
             cart.map((item) => (
               <div
                 key={`${item.product_id}-${item.variant}`}
-                className="flex gap-4 pb-4 border-b border-[#F0EDE6]"
+                className="flex gap-4 pb-4 border-b border-[#E4E4E7]"
               >
                 <img
                   src={item.image}
                   alt={item.name}
-                  className="w-20 h-20 rounded-xl object-cover bg-[#FAF9F6] border border-[#E5E2DC]"
+                  className="w-20 h-20 rounded-xl object-cover bg-[#F5F5F7] border border-[#E4E4E7]"
                 />
                 <div className="flex-1 min-w-0">
                   <Link
                     href={`/product/${item.slug}`}
                     onClick={() => setCartOpen(false)}
-                    className="font-display font-bold text-sm text-[#0D1117] hover:text-amber-700 line-clamp-1"
+                    className="font-display font-bold text-sm text-[#0A0A0A] hover:text-red-600 line-clamp-1"
                   >
                     {item.name}
                   </Link>
                   <p className="text-xs text-neutral-500 mt-0.5">{item.variant}</p>
-                  <p className="font-bold text-sm text-[#0D1117] mt-1 tabular-nums">
+                  <p className="font-bold text-sm text-[#0A0A0A] mt-1 tabular-nums">
                     ₹{(item.price * item.quantity).toLocaleString("en-IN")}
                   </p>
 
                   <div className="flex items-center justify-between mt-2">
-                    <div className="inline-flex items-center border border-[#E5E2DC] rounded-lg">
+                    <div className="inline-flex items-center border border-[#E4E4E7] rounded-lg">
                       <button
                         onClick={() => updateCartQty(item.product_id, item.variant, item.quantity - 1)}
-                        className="p-1.5 hover:bg-[#F3F1EC]"
+                        className="p-1.5 hover:bg-[#ECECEF]"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="w-3.5 h-3.5" />
@@ -112,7 +112,7 @@ export function CartDrawer() {
                       <span className="px-3 text-xs font-bold tabular-nums">{item.quantity}</span>
                       <button
                         onClick={() => updateCartQty(item.product_id, item.variant, item.quantity + 1)}
-                        className="p-1.5 hover:bg-[#F3F1EC]"
+                        className="p-1.5 hover:bg-[#ECECEF]"
                         aria-label="Increase quantity"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -134,10 +134,10 @@ export function CartDrawer() {
 
         {/* Footer */}
         {cart.length > 0 && (
-          <div className="p-6 border-t border-[#E5E2DC] bg-[#FAF9F6] space-y-3">
+          <div className="p-6 border-t border-[#E4E4E7] bg-[#F5F5F7] space-y-3">
             <div className="flex items-center justify-between text-sm">
               <span className="text-neutral-600">Subtotal</span>
-              <span className="font-display font-extrabold text-lg text-[#0D1117] tabular-nums">
+              <span className="font-display font-extrabold text-lg text-[#0A0A0A] tabular-nums">
                 ₹{subtotal.toLocaleString("en-IN")}
               </span>
             </div>
@@ -148,14 +148,14 @@ export function CartDrawer() {
               <Link
                 href="/cart"
                 onClick={() => setCartOpen(false)}
-                className="py-3 rounded-xl border border-[#0D1117] text-center text-sm font-semibold text-[#0D1117] hover:bg-white transition-colors"
+                className="py-3 rounded-xl border border-[#0A0A0A] text-center text-sm font-semibold text-[#0A0A0A] hover:bg-white transition-colors"
               >
                 View Cart
               </Link>
               <Link
                 href="/checkout"
                 onClick={() => setCartOpen(false)}
-                className="py-3 rounded-xl bg-[#0D1117] hover:bg-amber-600 text-white text-center text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                className="py-3 rounded-xl bg-[#0A0A0A] hover:bg-red-600 text-white text-center text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 Checkout
                 <ArrowRight className="w-4 h-4" />

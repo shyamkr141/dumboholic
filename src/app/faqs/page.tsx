@@ -21,15 +21,15 @@ export default function FaqsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-14 space-y-8">
       <div className="text-center space-y-2">
-        <p className="text-xs font-bold uppercase tracking-widest text-amber-700">Help Center</p>
-        <h1 className="font-display font-extrabold text-3xl text-[#0D1117]">
+        <p className="text-xs font-bold uppercase tracking-widest text-red-600">Help Center</p>
+        <h1 className="font-display font-extrabold text-3xl text-[#0A0A0A]">
           Frequently Asked Questions
         </h1>
       </div>
       <div className="space-y-4">
         {faqs.map((f) => (
-          <div key={f.q} className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-2">
-            <h2 className="font-display font-bold text-base text-[#0D1117]">{f.q}</h2>
+          <div key={f.q} className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-2">
+            <h2 className="font-display font-bold text-base text-[#0A0A0A]">{f.q}</h2>
             <p className="text-sm text-neutral-600 leading-relaxed">{f.a}</p>
           </div>
         ))}

@@ -259,6 +259,65 @@ async function initMySqlSchema(pool: Pool) {
     ["/images/creatine/01-main.jpg"]
   );
 
+  // Always sync official Dumboholic Dumbbell Charge Pre-Workout gallery images into MySQL
+  const preWorkoutImages = [
+    "/images/pre-workout/01-main.jpg",
+    "/images/pre-workout/02-explosive.jpg",
+    "/images/pre-workout/03-watermelon-shaker.jpg",
+    "/images/pre-workout/04-nutrition-back.jpg",
+    "/images/pre-workout/05-exploded-view.jpg",
+    "/images/pre-workout/06-beta-alanine.jpg",
+    "/images/pre-workout/07-peak-performance.jpg",
+    "/images/pre-workout/08-how-to-use.jpg",
+  ];
+  await pool.execute(
+    `UPDATE products SET
+      name = ?,
+      short_description = ?,
+      description = ?,
+      images = ?,
+      variants = ?,
+      specs = ?,
+      features = ?
+     WHERE slug = 'apex-igniter-pre-workout-v2'`,
+    [
+      "Dumboholic Dumbbell Charge Pre-Workout",
+      "High-stim pre-workout with 300mg Caffeine, 5g Citrulline Malate & 3.2g Beta-Alanine for explosive energy, razor focus & intense pumps.",
+      "Unleash explosive energy, maximum focus, and skin-splitting pumps with Dumboholic Dumbbell Charge Pre-Workout (Refreshing Watermelon Kick). Formulated with 300mg Caffeine, 5g Citrulline Malate, and 3.2g Beta-Alanine to delay muscle fatigue, enhance endurance, and push past your limits. Mix 1 scoop in 150–250ml cold water 15–20 minutes before training.",
+      JSON.stringify(preWorkoutImages),
+      JSON.stringify([
+        { name: "255g (30 Servings) / Watermelon Kick", price: 1499, original_price: 1999, stock: 34 },
+        { name: "300g (30 Servings) / Watermelon Kick", price: 1699, original_price: 2299, stock: 22 },
+      ]),
+      JSON.stringify({
+        Caffeine: "300 mg (Extreme Energy)",
+        "Citrulline Malate": "5g (Intense Pump)",
+        "Beta-Alanine": "3.2g (Endurance)",
+        Flavour: "Refreshing Watermelon Kick",
+        Servings: "30 Servings (Vegetarian Nutraceutical)",
+      }),
+      JSON.stringify([
+        "Extreme Energy — high-stim formula for explosive workouts",
+        "Maximum Focus — laser-sharp mind-muscle connection",
+        "Intense Pump — 5g Citrulline Malate + 3.2g Beta-Alanine",
+        "Formulated in USA • Made in India • Trusted by Athletes",
+      ]),
+    ]
+  );
+  await pool.execute(
+    "UPDATE categories SET image = ? WHERE slug = 'pre-workout'",
+    ["/images/pre-workout/01-main.jpg"]
+  );
+  await pool.execute(
+    "UPDATE banners SET image = ?, title = ?, subtitle = ?, badge = ? WHERE sort_order = 1",
+    [
+      "/images/pre-workout/02-explosive.jpg",
+      "Fuel Your Obsession. Dominate Every Rep.",
+      "Lab-certified Creatine Monohydrate, high-stim Dumbbell Charge Pre-Workout, and performance essentials crafted for Indian athletes.",
+      "PRO QUALITY • PRO PERFORMANCE • PRO RESULT",
+    ]
+  );
+
   // Seed initial data once if empty
   const [userRows] = await pool.execute<RowDataPacket[]>("SELECT COUNT(*) as cnt FROM users");
   if (Number(userRows[0]?.cnt || 0) > 0) return;

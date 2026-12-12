@@ -124,16 +124,16 @@ export default function AdminDashboardPage() {
   if (!user || user.role !== "admin") {
     return (
       <div className="max-w-lg mx-auto px-4 py-24 text-center space-y-4">
-        <div className="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
           <ShieldAlert className="w-8 h-8" />
         </div>
-        <h1 className="font-display font-extrabold text-2xl text-[#0D1117]">Admin Access Required</h1>
+        <h1 className="font-display font-extrabold text-2xl text-[#0A0A0A]">Admin Access Required</h1>
         <p className="text-sm text-neutral-600">
           Please sign in with an authorized administrator account to access this panel.
         </p>
         <Link
           href="/login"
-          className="inline-block px-6 py-3 rounded-xl bg-[#0D1117] text-white text-sm font-semibold"
+          className="inline-block px-6 py-3 rounded-xl bg-[#0A0A0A] text-white text-sm font-semibold"
         >
           Go to Login
         </Link>
@@ -277,16 +277,16 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E5E2DC]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#E4E4E7]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-700">
+          <p className="text-xs font-bold uppercase tracking-widest text-red-600">
             Dumboholic Control Center
           </p>
-          <h1 className="font-display font-extrabold text-3xl text-[#0D1117]">Admin Dashboard</h1>
+          <h1 className="font-display font-extrabold text-3xl text-[#0A0A0A]">Admin Dashboard</h1>
         </div>
         <Link
           href="/shop"
-          className="px-4 py-2.5 rounded-xl bg-[#0D1117] text-white text-xs font-semibold w-fit"
+          className="px-4 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-semibold w-fit"
         >
           View Live Storefront →
         </Link>
@@ -309,8 +309,8 @@ export default function AdminDashboardPage() {
             onClick={() => setTab(t.id as typeof tab)}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               tab === t.id
-                ? "bg-[#0D1117] text-white"
-                : "bg-white border border-[#E5E2DC] text-neutral-700 hover:bg-[#FAF9F6]"
+                ? "bg-[#0A0A0A] text-white"
+                : "bg-white border border-[#E4E4E7] text-neutral-700 hover:bg-[#F5F5F7]"
             }`}
           >
             <t.icon className="w-3.5 h-3.5" />
@@ -331,12 +331,12 @@ export default function AdminDashboardPage() {
             ].map((kpi) => (
               <div
                 key={kpi.label}
-                className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-1"
+                className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-1"
               >
                 <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
                   {kpi.label}
                 </p>
-                <p className="font-display font-extrabold text-3xl text-[#0D1117] tabular-nums">
+                <p className="font-display font-extrabold text-3xl text-[#0A0A0A] tabular-nums">
                   {kpi.val}
                 </p>
               </div>
@@ -344,9 +344,9 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-4">
               <h2 className="font-display font-bold text-lg">Recent Orders</h2>
-              <div className="divide-y divide-[#F0EDE6] text-sm">
+              <div className="divide-y divide-[#E4E4E7] text-sm">
                 {stats.recent_orders.map((o) => (
                   <div key={o.id} className="py-3 flex items-center justify-between">
                     <div>
@@ -355,19 +355,19 @@ export default function AdminDashboardPage() {
                     </div>
                     <div className="text-right">
                       <p className="font-bold tabular-nums">₹{o.total.toLocaleString("en-IN")}</p>
-                      <p className="text-[11px] text-amber-700 font-semibold">{o.status}</p>
+                      <p className="text-[11px] text-red-600 font-semibold">{o.status}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-4">
+            <div className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-4">
               <h2 className="font-display font-bold text-lg">Low Stock Alerts (≤ 15 units)</h2>
               {stats.low_stock.length === 0 ? (
                 <p className="text-sm text-emerald-700">All products are well stocked.</p>
               ) : (
-                <div className="divide-y divide-[#F0EDE6] text-sm">
+                <div className="divide-y divide-[#E4E4E7] text-sm">
                   {stats.low_stock.map((p) => (
                     <div key={p.id} className="py-3 flex items-center justify-between">
                       <div>
@@ -391,29 +391,29 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <form
             onSubmit={createProduct}
-            className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-3 h-fit"
+            className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3 h-fit"
           >
             <h2 className="font-display font-bold text-lg flex items-center gap-2">
-              <Plus className="w-4 h-4 text-amber-600" /> Add New Product
+              <Plus className="w-4 h-4 text-red-600" /> Add New Product
             </h2>
             <input
               required
               placeholder="Product Name"
               value={newProd.name}
               onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
-              className="w-full h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
             <div className="grid grid-cols-2 gap-3">
               <input
                 placeholder="SKU (e.g. DH-099)"
                 value={newProd.sku}
                 onChange={(e) => setNewProd({ ...newProd, sku: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
               <select
                 value={newProd.category_id}
                 onChange={(e) => setNewProd({ ...newProd, category_id: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -429,21 +429,21 @@ export default function AdminDashboardPage() {
                 placeholder="Price (₹)"
                 value={newProd.price}
                 onChange={(e) => setNewProd({ ...newProd, price: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
               <input
                 type="number"
                 placeholder="MRP (₹)"
                 value={newProd.original_price}
                 onChange={(e) => setNewProd({ ...newProd, original_price: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
               <input
                 type="number"
                 placeholder="Stock"
                 value={newProd.stock}
                 onChange={(e) => setNewProd({ ...newProd, stock: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
               />
             </div>
             <textarea
@@ -451,7 +451,7 @@ export default function AdminDashboardPage() {
               placeholder="Short description"
               value={newProd.short_description}
               onChange={(e) => setNewProd({ ...newProd, short_description: e.target.value })}
-              className="w-full p-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full p-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
             <div>
               <label className="block text-xs font-semibold text-neutral-600 mb-1">
@@ -470,16 +470,16 @@ export default function AdminDashboardPage() {
             </div>
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-[#0D1117] text-white text-xs font-bold"
+              className="w-full py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-bold"
             >
               Create Product
             </button>
           </form>
 
-          <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E5E2DC] overflow-hidden">
+          <div className="lg:col-span-2 bg-white rounded-2xl border border-[#E4E4E7] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-[#FAF9F6] text-xs uppercase text-neutral-500 border-b border-[#E5E2DC]">
+                <thead className="bg-[#F5F5F7] text-xs uppercase text-neutral-500 border-b border-[#E4E4E7]">
                   <tr>
                     <th className="px-4 py-3">Product</th>
                     <th className="px-4 py-3">Price</th>
@@ -487,11 +487,11 @@ export default function AdminDashboardPage() {
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F0EDE6]">
+                <tbody className="divide-y divide-[#E4E4E7]">
                   {products.map((p) => (
                     <tr key={p.id}>
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#0D1117]">{p.name}</p>
+                        <p className="font-semibold text-[#0A0A0A]">{p.name}</p>
                         <p className="text-xs text-neutral-400">{p.category_name}</p>
                       </td>
                       <td className="px-4 py-3 font-bold tabular-nums">
@@ -502,7 +502,7 @@ export default function AdminDashboardPage() {
                           type="number"
                           defaultValue={p.stock}
                           onBlur={(e) => updateProductStock(p.id, Number(e.target.value))}
-                          className="w-16 h-8 px-2 rounded-lg border border-[#E5E2DC] text-xs font-mono"
+                          className="w-16 h-8 px-2 rounded-lg border border-[#E4E4E7] text-xs font-mono"
                         />
                       </td>
                       <td className="px-4 py-3 text-right">
@@ -527,7 +527,7 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <form
             onSubmit={createCategory}
-            className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-3 h-fit"
+            className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3 h-fit"
           >
             <h2 className="font-display font-bold text-lg">Add Category</h2>
             <input
@@ -535,23 +535,23 @@ export default function AdminDashboardPage() {
               placeholder="Category Name"
               value={newCat.name}
               onChange={(e) => setNewCat({ ...newCat, name: e.target.value })}
-              className="w-full h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
             <input
               placeholder="Description"
               value={newCat.description}
               onChange={(e) => setNewCat({ ...newCat, description: e.target.value })}
-              className="w-full h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#0D1117] text-white text-xs font-bold"
+              className="px-5 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-bold"
             >
               Add Category
             </button>
           </form>
 
-          <div className="bg-white rounded-2xl border border-[#E5E2DC] divide-y divide-[#F0EDE6]">
+          <div className="bg-white rounded-2xl border border-[#E4E4E7] divide-y divide-[#E4E4E7]">
             {categories.map((c) => (
               <div key={c.id} className="p-4 flex items-center justify-between">
                 <div>
@@ -575,10 +575,10 @@ export default function AdminDashboardPage() {
 
       {/* Orders */}
       {tab === "orders" && (
-        <div className="bg-white rounded-2xl border border-[#E5E2DC] overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#E4E4E7] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
-              <thead className="bg-[#FAF9F6] text-xs uppercase text-neutral-500 border-b border-[#E5E2DC]">
+              <thead className="bg-[#F5F5F7] text-xs uppercase text-neutral-500 border-b border-[#E4E4E7]">
                 <tr>
                   <th className="px-4 py-3">Order ID</th>
                   <th className="px-4 py-3">Customer</th>
@@ -587,7 +587,7 @@ export default function AdminDashboardPage() {
                   <th className="px-4 py-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0EDE6]">
+              <tbody className="divide-y divide-[#E4E4E7]">
                 {orders.map((o) => (
                   <tr key={o.id}>
                     <td className="px-4 py-3 font-mono font-bold text-xs">{o.order_number}</td>
@@ -605,7 +605,7 @@ export default function AdminDashboardPage() {
                       <select
                         value={o.status}
                         onChange={(e) => updateOrderStatus(o.id, e.target.value)}
-                        className="h-8 px-2.5 rounded-lg border border-[#E5E2DC] text-xs font-semibold"
+                        className="h-8 px-2.5 rounded-lg border border-[#E4E4E7] text-xs font-semibold"
                       >
                         {["Processing", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"].map(
                           (st) => (
@@ -626,10 +626,10 @@ export default function AdminDashboardPage() {
 
       {/* Customers */}
       {tab === "customers" && stats && (
-        <div className="bg-white rounded-2xl border border-[#E5E2DC] overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#E4E4E7] overflow-hidden">
           <div className="overflow-x-auto">
           <table className="w-full text-sm text-left min-w-[520px]">
-            <thead className="bg-[#FAF9F6] text-xs uppercase text-neutral-500 border-b border-[#E5E2DC]">
+            <thead className="bg-[#F5F5F7] text-xs uppercase text-neutral-500 border-b border-[#E4E4E7]">
               <tr>
                 <th className="px-4 py-3">Customer</th>
                 <th className="px-4 py-3">Phone</th>
@@ -637,7 +637,7 @@ export default function AdminDashboardPage() {
                 <th className="px-4 py-3">Total Spent</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F0EDE6]">
+            <tbody className="divide-y divide-[#E4E4E7]">
               {stats.customers.map((c) => (
                 <tr key={c.id}>
                   <td className="px-4 py-3">
@@ -662,7 +662,7 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <form
             onSubmit={createCoupon}
-            className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-3 h-fit"
+            className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3 h-fit"
           >
             <h2 className="font-display font-bold text-lg">Create Coupon</h2>
             <input
@@ -670,13 +670,13 @@ export default function AdminDashboardPage() {
               placeholder="Code (e.g. GAINZ15)"
               value={newCoupon.code}
               onChange={(e) => setNewCoupon({ ...newCoupon, code: e.target.value })}
-              className="w-full h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm font-mono uppercase outline-none"
+              className="w-full h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm font-mono uppercase outline-none"
             />
             <div className="grid grid-cols-2 gap-3">
               <select
                 value={newCoupon.discount_type}
                 onChange={(e) => setNewCoupon({ ...newCoupon, discount_type: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm"
               >
                 <option value="percent">Percentage (%)</option>
                 <option value="flat">Flat (₹)</option>
@@ -687,7 +687,7 @@ export default function AdminDashboardPage() {
                 placeholder="Value"
                 value={newCoupon.discount_value}
                 onChange={(e) => setNewCoupon({ ...newCoupon, discount_value: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -696,25 +696,25 @@ export default function AdminDashboardPage() {
                 placeholder="Min Order (₹)"
                 value={newCoupon.min_order}
                 onChange={(e) => setNewCoupon({ ...newCoupon, min_order: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm"
               />
               <input
                 type="number"
                 placeholder="Max Discount (₹)"
                 value={newCoupon.max_discount}
                 onChange={(e) => setNewCoupon({ ...newCoupon, max_discount: e.target.value })}
-                className="h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm"
+                className="h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm"
               />
             </div>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#0D1117] text-white text-xs font-bold"
+              className="px-5 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-bold"
             >
               Create Coupon
             </button>
           </form>
 
-          <div className="bg-white rounded-2xl border border-[#E5E2DC] divide-y divide-[#F0EDE6]">
+          <div className="bg-white rounded-2xl border border-[#E4E4E7] divide-y divide-[#E4E4E7]">
             {coupons.map((cp) => (
               <div key={cp.id} className="p-4 flex items-center justify-between">
                 <div>
@@ -746,7 +746,7 @@ export default function AdminDashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <form
             onSubmit={createBanner}
-            className="bg-white rounded-2xl border border-[#E5E2DC] p-6 space-y-3 h-fit"
+            className="bg-white rounded-2xl border border-[#E4E4E7] p-6 space-y-3 h-fit"
           >
             <h2 className="font-display font-bold text-lg">Add Homepage Banner</h2>
             <input
@@ -754,7 +754,7 @@ export default function AdminDashboardPage() {
               placeholder="Headline"
               value={newBanner.title}
               onChange={(e) => setNewBanner({ ...newBanner, title: e.target.value })}
-              className="w-full h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
             <textarea
               required
@@ -762,17 +762,17 @@ export default function AdminDashboardPage() {
               placeholder="Subtitle"
               value={newBanner.subtitle}
               onChange={(e) => setNewBanner({ ...newBanner, subtitle: e.target.value })}
-              className="w-full p-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full p-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
             <input
               placeholder="Badge text"
               value={newBanner.badge}
               onChange={(e) => setNewBanner({ ...newBanner, badge: e.target.value })}
-              className="w-full h-10 px-3 rounded-xl border border-[#E5E2DC] text-sm outline-none"
+              className="w-full h-10 px-3 rounded-xl border border-[#E4E4E7] text-sm outline-none"
             />
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-[#0D1117] text-white text-xs font-bold"
+              className="px-5 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-xs font-bold"
             >
               Add Banner
             </button>
@@ -782,7 +782,7 @@ export default function AdminDashboardPage() {
             {banners.map((b) => (
               <div
                 key={b.id}
-                className="bg-white rounded-2xl border border-[#E5E2DC] p-4 flex items-center justify-between"
+                className="bg-white rounded-2xl border border-[#E4E4E7] p-4 flex items-center justify-between"
               >
                 <div>
                   <p className="font-bold text-sm">{b.title}</p>
@@ -805,7 +805,7 @@ export default function AdminDashboardPage() {
 
       {/* Reviews */}
       {tab === "reviews" && (
-        <div className="bg-white rounded-2xl border border-[#E5E2DC] divide-y divide-[#F0EDE6]">
+        <div className="bg-white rounded-2xl border border-[#E4E4E7] divide-y divide-[#E4E4E7]">
           {reviews.map((rv) => (
             <div key={rv.id} className="p-5 flex items-center justify-between gap-4">
               <div>

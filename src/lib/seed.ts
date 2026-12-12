@@ -53,7 +53,7 @@ export function seedDatabase(db: DatabaseSync) {
       name: "Pre-Workout",
       slug: "pre-workout",
       description: "Clinical-dose citrulline, beta-alanine & clean nootropics for explosive sessions.",
-      image: "/images/pre-workout.jpg",
+      image: "/images/pre-workout/01-main.jpg",
       sort_order: 2,
     },
     {
@@ -185,7 +185,16 @@ export function seedDatabase(db: DatabaseSync) {
       featured: 1,
       is_new_arrival: 1,
       is_bestseller: 1,
-      images: ["/images/pre-workout.jpg"],
+      images: [
+        "/images/pre-workout/01-main.jpg",
+        "/images/pre-workout/02-explosive.jpg",
+        "/images/pre-workout/03-watermelon-shaker.jpg",
+        "/images/pre-workout/04-nutrition-back.jpg",
+        "/images/pre-workout/05-exploded-view.jpg",
+        "/images/pre-workout/06-beta-alanine.jpg",
+        "/images/pre-workout/07-peak-performance.jpg",
+        "/images/pre-workout/08-how-to-use.jpg",
+      ],
       variants: [
         { name: "300g (30 Servings) / Blood Orange", price: 1499, original_price: 1999, stock: 20 },
         { name: "300g (30 Servings) / Yuzu Lime", price: 1499, original_price: 1999, stock: 14 },

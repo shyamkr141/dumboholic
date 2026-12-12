@@ -32,13 +32,13 @@ export function QuickViewModal() {
       <div className="relative bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl z-10 grid grid-cols-1 md:grid-cols-2 animate-fade-up">
         <button
           onClick={() => setQuickViewProduct(null)}
-          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 rounded-full bg-white/90 hover:bg-[#0D1117] hover:text-white transition-colors"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 rounded-full bg-white/90 hover:bg-[#0A0A0A] hover:text-white transition-colors"
           aria-label="Close Quick View"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="bg-[#FAF9F6] p-4 sm:p-6 flex items-center justify-center">
+        <div className="bg-[#F5F5F7] p-4 sm:p-6 flex items-center justify-center">
           <img
             src={quickViewProduct.images[0] || "/images/whey-isolate.jpg"}
             alt={quickViewProduct.name}
@@ -48,22 +48,22 @@ export function QuickViewModal() {
 
         <div className="p-5 sm:p-6 md:p-8 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-amber-700 uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-semibold text-red-600 uppercase tracking-wider">
               <span>{quickViewProduct.category_name}</span>
               <span>•</span>
               <span className="inline-flex items-center gap-1 text-neutral-700">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-red-400" />
                 {quickViewProduct.rating.toFixed(1)} ({quickViewProduct.review_count})
               </span>
             </div>
 
-            <h3 className="font-display font-extrabold text-2xl text-[#0D1117]">
+            <h3 className="font-display font-extrabold text-2xl text-[#0A0A0A]">
               {quickViewProduct.name}
             </h3>
             <p className="text-sm text-neutral-600">{quickViewProduct.short_description}</p>
 
             <div className="flex items-baseline gap-2.5 pt-1">
-              <span className="font-display font-extrabold text-2xl text-[#0D1117] tabular-nums">
+              <span className="font-display font-extrabold text-2xl text-[#0A0A0A] tabular-nums">
                 ₹{activePrice.toLocaleString("en-IN")}
               </span>
               {activeOrig > activePrice && (
@@ -85,8 +85,8 @@ export function QuickViewModal() {
                       onClick={() => setSelectedVariant(v.name)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
                         selectedVariant === v.name
-                          ? "border-[#0D1117] bg-[#0D1117] text-white"
-                          : "border-[#E5E2DC] text-neutral-700 hover:border-neutral-400"
+                          ? "border-[#0A0A0A] bg-[#0A0A0A] text-white"
+                          : "border-[#E4E4E7] text-neutral-700 hover:border-neutral-400"
                       }`}
                     >
                       {v.name}
@@ -106,19 +106,19 @@ export function QuickViewModal() {
             </ul>
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-[#E5E2DC]">
+          <div className="space-y-3 pt-4 border-t border-[#E4E4E7]">
             <div className="flex items-center gap-3">
-              <div className="inline-flex items-center border border-[#E5E2DC] rounded-xl">
+              <div className="inline-flex items-center border border-[#E4E4E7] rounded-xl">
                 <button
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="p-2.5 hover:bg-[#F3F1EC]"
+                  className="p-2.5 hover:bg-[#ECECEF]"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
                 <span className="px-4 text-sm font-bold tabular-nums">{qty}</span>
                 <button
                   onClick={() => setQty((q) => q + 1)}
-                  className="p-2.5 hover:bg-[#F3F1EC]"
+                  className="p-2.5 hover:bg-[#ECECEF]"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -128,7 +128,7 @@ export function QuickViewModal() {
                   addToCart(quickViewProduct, selectedVariant, qty);
                   setQuickViewProduct(null);
                 }}
-                className="flex-1 py-3 rounded-xl bg-[#0D1117] hover:bg-amber-600 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
+                className="flex-1 py-3 rounded-xl bg-[#0A0A0A] hover:bg-red-600 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <ShoppingBag className="w-4 h-4" />
                 Add to Cart
@@ -137,7 +137,7 @@ export function QuickViewModal() {
             <Link
               href={`/product/${quickViewProduct.slug}`}
               onClick={() => setQuickViewProduct(null)}
-              className="block text-center text-xs font-semibold text-amber-700 hover:underline"
+              className="block text-center text-xs font-semibold text-red-600 hover:underline"
             >
               View Full Product Specifications →
             </Link>

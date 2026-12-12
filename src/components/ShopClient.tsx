@@ -91,12 +91,12 @@ export function ShopClient({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E5E2DC]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#E4E4E7]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-700 mb-1">
+          <p className="text-xs font-bold uppercase tracking-widest text-red-600 mb-1">
             Dumboholic Storefront
           </p>
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0D1117]">
+          <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0A0A0A]">
             {category === "all"
               ? "All Performance Supplements"
               : categories.find((c) => c.slug === category)?.name || "Shop"}
@@ -114,7 +114,7 @@ export function ShopClient({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search products..."
-              className="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+              className="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-[#E4E4E7] text-sm outline-none focus:border-red-600"
             />
           </form>
 
@@ -122,16 +122,16 @@ export function ShopClient({
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
-              className="lg:hidden flex-1 h-10 px-3.5 rounded-xl bg-white border border-[#E5E2DC] text-sm font-semibold inline-flex items-center justify-center gap-1.5"
+              className="lg:hidden flex-1 h-10 px-3.5 rounded-xl bg-white border border-[#E4E4E7] text-sm font-semibold inline-flex items-center justify-center gap-1.5"
             >
-              <SlidersHorizontal className="w-4 h-4 text-amber-600" />
+              <SlidersHorizontal className="w-4 h-4 text-red-600" />
               {mobileFiltersOpen ? "Hide Filters" : "Filters"}
             </button>
 
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="flex-1 sm:flex-none h-10 px-3.5 rounded-xl bg-white border border-[#E5E2DC] text-sm font-medium outline-none focus:border-amber-500"
+              className="flex-1 sm:flex-none h-10 px-3.5 rounded-xl bg-white border border-[#E4E4E7] text-sm font-medium outline-none focus:border-red-600"
             >
               <option value="popularity">Sort: Popularity</option>
               <option value="newest">Sort: Newest</option>
@@ -146,15 +146,15 @@ export function ShopClient({
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pt-6 sm:pt-8">
         {/* Sidebar Filters */}
         <aside className={`${mobileFiltersOpen ? "block" : "hidden"} lg:block space-y-6`}>
-          <div className="bg-white rounded-2xl border border-[#E5E2DC] p-5 space-y-5">
+          <div className="bg-white rounded-2xl border border-[#E4E4E7] p-5 space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-bold text-base flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-amber-600" />
+                <SlidersHorizontal className="w-4 h-4 text-red-600" />
                 Filters
               </h2>
               <button
                 onClick={resetFilters}
-                className="text-xs font-semibold text-amber-700 hover:underline inline-flex items-center gap-1"
+                className="text-xs font-semibold text-red-600 hover:underline inline-flex items-center gap-1"
               >
                 <X className="w-3 h-3" /> Reset
               </button>
@@ -170,8 +170,8 @@ export function ShopClient({
                   onClick={() => setCategory("all")}
                   className={`w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                     category === "all"
-                      ? "bg-[#0D1117] text-white"
-                      : "hover:bg-[#FAF9F6] text-neutral-700"
+                      ? "bg-[#0A0A0A] text-white"
+                      : "hover:bg-[#F5F5F7] text-neutral-700"
                   }`}
                 >
                   All Categories
@@ -182,8 +182,8 @@ export function ShopClient({
                     onClick={() => setCategory(cat.slug)}
                     className={`w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center justify-between transition-colors ${
                       category === cat.slug
-                        ? "bg-[#0D1117] text-white"
-                        : "hover:bg-[#FAF9F6] text-neutral-700"
+                        ? "bg-[#0A0A0A] text-white"
+                        : "hover:bg-[#F5F5F7] text-neutral-700"
                     }`}
                   >
                     <span>{cat.name}</span>
@@ -194,10 +194,10 @@ export function ShopClient({
             </div>
 
             {/* Price Filter */}
-            <div className="space-y-2 pt-3 border-t border-[#F0EDE6]">
+            <div className="space-y-2 pt-3 border-t border-[#E4E4E7]">
               <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-neutral-500">
                 <span>Max Price</span>
-                <span className="text-[#0D1117] font-mono">₹{maxPrice.toLocaleString("en-IN")}</span>
+                <span className="text-[#0A0A0A] font-mono">₹{maxPrice.toLocaleString("en-IN")}</span>
               </div>
               <input
                 type="range"
@@ -206,7 +206,7 @@ export function ShopClient({
                 step={250}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
-                className="w-full accent-amber-600"
+                className="w-full accent-red-600"
               />
               <div className="flex justify-between text-[11px] text-neutral-400">
                 <span>₹500</span>
@@ -223,13 +223,13 @@ export function ShopClient({
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <div
                   key={n}
-                  className="h-96 rounded-2xl bg-white border border-[#E5E2DC] animate-pulse"
+                  className="h-96 rounded-2xl bg-white border border-[#E4E4E7] animate-pulse"
                 />
               ))}
             </div>
           ) : products.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-[#E5E2DC] p-12 text-center space-y-3">
-              <p className="font-display font-bold text-xl text-[#0D1117]">
+            <div className="bg-white rounded-2xl border border-[#E4E4E7] p-12 text-center space-y-3">
+              <p className="font-display font-bold text-xl text-[#0A0A0A]">
                 No products matched your filters
               </p>
               <p className="text-sm text-neutral-500">
@@ -237,7 +237,7 @@ export function ShopClient({
               </p>
               <button
                 onClick={resetFilters}
-                className="px-5 py-2.5 rounded-xl bg-[#0D1117] text-white text-sm font-semibold"
+                className="px-5 py-2.5 rounded-xl bg-[#0A0A0A] text-white text-sm font-semibold"
               >
                 Reset All Filters
               </button>
@@ -254,7 +254,7 @@ export function ShopClient({
             <div className="text-center pt-4">
               <button
                 onClick={() => setLimit((l) => l + 8)}
-                className="px-8 py-3 rounded-xl border border-[#0D1117] text-sm font-semibold hover:bg-[#0D1117] hover:text-white transition-colors"
+                className="px-8 py-3 rounded-xl border border-[#0A0A0A] text-sm font-semibold hover:bg-[#0A0A0A] hover:text-white transition-colors"
               >
                 Load More Products
               </button>

@@ -42,12 +42,12 @@ export function NewsletterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email for 10% off"
-          className="flex-1 h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-neutral-400 text-sm outline-none focus:border-amber-400"
+          className="flex-1 h-12 px-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder:text-neutral-400 text-sm outline-none focus:border-red-500"
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="h-12 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0D1117] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
+          className="h-12 px-6 rounded-xl bg-red-600 hover:bg-red-500 text-[#0A0A0A] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
         >
           {status === "loading" ? "Joining..." : "Subscribe"}
           <ArrowRight className="w-4 h-4" />
