@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#FAF9F6"/>
+  <ellipse cx="300" cy="510" rx="115" ry="22" fill="#E5E2DC"/>
+  <defs>
+    <linearGradient id="bodyGrad" x1="190" y1="180" x2="410" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="45%" stop-color="#111113"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="goldRing" x1="200" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+  <!-- Carry loop -->
+  <path d="M245 108 C245 78, 355 78, 355 108" stroke="#18181B" stroke-width="14" stroke-linecap="round"/>
+  <!-- Lid -->
+  <rect x="215" y="108" width="170" height="44" rx="10" fill="#18181B"/>
+  <rect x="280" y="92" width="44" height="24" rx="6" fill="#27272A"/>
+  <!-- Gold collar -->
+  <rect x="212" y="150" width="176" height="12" rx="4" fill="url(#goldRing)"/>
+  <!-- Main insulated steel body -->
+  <path d="M214 162 L386 162 L370 486 C369 498, 358 506, 346 506 L254 506 C242 506, 231 498, 230 486 Z" fill="url(#bodyGrad)"/>
+  <!-- Subtle highlight -->
+  <path d="M236 180 L254 180 L246 485 L234 485 Z" fill="#FFFFFF" opacity="0.07"/>
+  <!-- Minimalist geometric emblem -->
+  <polygon points="300,275 322,315 278,315" stroke="#D97706" stroke-width="2.5" fill="none"/>
+  <line x1="286" y1="330" x2="314" y2="330" stroke="#D97706" stroke-width="2"/>
+</svg>
