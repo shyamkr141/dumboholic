@@ -129,7 +129,7 @@ export default function AdminDashboardPage() {
         </div>
         <h1 className="font-display font-extrabold text-2xl text-[#0D1117]">Admin Access Required</h1>
         <p className="text-sm text-neutral-600">
-          Please sign in with an administrator account (e.g., use Demo Admin on the Login page).
+          Please sign in with an authorized administrator account to access this panel.
         </p>
         <Link
           href="/login"

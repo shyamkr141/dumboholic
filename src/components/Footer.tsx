@@ -86,12 +86,6 @@ export function Footer() {
             >
               Contact Support
             </Link>
-            <Link
-              href="/admin"
-              className="px-4 py-2 rounded-lg border border-white/15 hover:border-amber-400 text-xs font-semibold text-neutral-300 transition-colors"
-            >
-              Admin Portal
-            </Link>
           </div>
         </div>
       </div>

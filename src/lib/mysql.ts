@@ -1,6 +1,11 @@
+import crypto from "node:crypto";
 import mysql, { type Pool, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
 import { hashPassword } from "./auth";
 import { getDb } from "./db";
+
+function cryptoRandomFallback(): string {
+  return crypto.randomBytes(18).toString("base64url");
+}
 
 declare global {
   var __dumboholicMysqlPool: Pool | undefined;
@@ -186,13 +191,35 @@ async function initMySqlSchema(pool: Pool) {
     await pool.execute(sql);
   }
 
+  // Sync admin credentials from environment variables if provided
+  const envAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const envAdminPassword = process.env.ADMIN_PASSWORD;
+  if (envAdminEmail && envAdminPassword) {
+    const [existingAdmins] = await pool.execute<RowDataPacket[]>(
+      "SELECT id FROM users WHERE role = 'admin' ORDER BY id ASC LIMIT 1"
+    );
+    if (existingAdmins.length > 0) {
+      await pool.execute(
+        "UPDATE users SET name = ?, email = ?, password_hash = ? WHERE id = ?",
+        ["Dumboholic Admin", envAdminEmail, hashPassword(envAdminPassword), existingAdmins[0].id]
+      );
+    } else {
+      await pool.execute(
+        "INSERT INTO users (name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, 'admin')",
+        ["Dumboholic Admin", envAdminEmail, "", hashPassword(envAdminPassword)]
+      );
+    }
+  }
+
   // Seed initial data once if empty
   const [userRows] = await pool.execute<RowDataPacket[]>("SELECT COUNT(*) as cnt FROM users");
   if (Number(userRows[0]?.cnt || 0) > 0) return;
 
+  const initialAdminEmail = envAdminEmail || "admin@dumboholic.com";
+  const initialAdminPass = envAdminPassword || cryptoRandomFallback();
   await pool.execute(
     "INSERT INTO users (name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, ?)",
-    ["Aarav Sharma (Admin)", "admin@dumboholic.in", "+91 98201 11223", hashPassword("Admin@123"), "admin"]
+    ["Dumboholic Admin", initialAdminEmail, "+91 98201 11223", hashPassword(initialAdminPass), "admin"]
   );
   const [custRes] = await pool.execute<ResultSetHeader>(
     "INSERT INTO users (name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, ?)",

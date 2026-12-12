@@ -9,8 +9,8 @@ const STEPS = ["Processing", "Confirmed", "Shipped", "Out for Delivery", "Delive
 
 function TrackOrderContent() {
   const searchParams = useSearchParams();
-  const [orderNumber, setOrderNumber] = useState(searchParams.get("order") || "DH-2026-1001");
-  const [email, setEmail] = useState(searchParams.get("email") || "rohan@example.com");
+  const [orderNumber, setOrderNumber] = useState(searchParams.get("order") || "");
+  const [email, setEmail] = useState(searchParams.get("email") || "");
   const [order, setOrder] = useState<Order | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
