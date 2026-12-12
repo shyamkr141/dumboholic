@@ -75,40 +75,40 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E2DC]">
       {/* 1. Announcement Bar */}
-      <div className="bg-[#0D1117] text-white text-xs py-2 px-4 text-center font-medium tracking-wide">
-        <span className="inline-flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+      <div className="bg-[#0D1117] text-white text-[10px] sm:text-xs py-2 px-3 text-center font-medium tracking-wide">
+        <span className="inline-flex items-center gap-1.5 flex-wrap justify-center">
+          <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" />
           <span>
-            FREE EXPRESS SHIPPING ABOVE ₹999 • USE{" "}
-            <span className="font-mono text-amber-400 font-semibold">DUMBO10</span> FOR 10% OFF • 100% NABL LAB TESTED
+            FREE SHIPPING ₹999+ • CODE{" "}
+            <span className="font-mono text-amber-400 font-semibold">DUMBO10</span> FOR 10% OFF
           </span>
         </span>
       </div>
 
       {/* 2. Main Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Mobile menu button */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden p-2 -ml-2 text-[#0D1117] hover:bg-[#F3F1EC] rounded-lg"
+          className="lg:hidden p-2 -ml-1 text-[#0D1117] hover:bg-[#F3F1EC] rounded-lg"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
 
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-          <div className="w-9 h-9 rounded-xl bg-[#0D1117] flex items-center justify-center shadow-sm group-hover:bg-amber-600 transition-colors">
-            <svg viewBox="0 0 24 24" className="w-5 h-5 text-amber-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" strokeWidth="2.2">
+        <Link href="/" className="flex items-center gap-2 shrink-0 group">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0D1117] flex items-center justify-center shadow-sm group-hover:bg-amber-600 transition-colors">
+            <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400 group-hover:text-white transition-colors" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M6 4h7a7 7 0 0 1 0 16H6V4z" />
               <path d="M10 9h3a3 3 0 0 1 0 6h-3V9z" />
             </svg>
           </div>
           <div className="flex flex-col leading-none">
-            <span className="font-display font-extrabold text-lg tracking-tight text-[#0D1117]">
+            <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-[#0D1117]">
               DUMBOHOLIC
             </span>
-            <span className="text-[10px] tracking-[0.2em] uppercase text-amber-700 font-semibold">
+            <span className="text-[9px] sm:text-[10px] tracking-[0.18em] uppercase text-amber-700 font-semibold">
               Nutrition Lab
             </span>
           </div>

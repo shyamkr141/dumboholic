@@ -65,27 +65,29 @@ export default function CartPage() {
           {cart.map((item) => (
             <div
               key={`${item.product_id}-${item.variant}`}
-              className="bg-white rounded-2xl border border-[#E5E2DC] p-4 sm:p-5 flex items-center gap-4 sm:gap-6"
+              className="bg-white rounded-2xl border border-[#E5E2DC] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6"
             >
-              <img
-                src={item.image}
-                alt={item.name}
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover bg-[#FAF9F6]"
-              />
-              <div className="flex-1 min-w-0">
-                <Link
-                  href={`/product/${item.slug}`}
-                  className="font-display font-bold text-base text-[#0D1117] hover:text-amber-700 line-clamp-1"
-                >
-                  {item.name}
-                </Link>
-                <p className="text-xs text-neutral-500 mt-0.5">{item.variant}</p>
-                <p className="font-bold text-sm text-[#0D1117] mt-1.5 tabular-nums">
-                  ₹{item.price.toLocaleString("en-IN")} each
-                </p>
+              <div className="flex items-center gap-4 flex-1 min-w-0">
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover bg-[#FAF9F6] shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <Link
+                    href={`/product/${item.slug}`}
+                    className="font-display font-bold text-sm sm:text-base text-[#0D1117] hover:text-amber-700 line-clamp-2"
+                  >
+                    {item.name}
+                  </Link>
+                  <p className="text-xs text-neutral-500 mt-0.5">{item.variant}</p>
+                  <p className="font-bold text-sm text-[#0D1117] mt-1.5 tabular-nums">
+                    ₹{item.price.toLocaleString("en-IN")} each
+                  </p>
+                </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-end sm:items-center gap-3">
+              <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#F0EDE6]">
                 <div className="inline-flex items-center border border-[#E5E2DC] rounded-xl">
                   <button
                     onClick={() => updateCartQty(item.product_id, item.variant, item.quantity - 1)}
@@ -102,17 +104,19 @@ export default function CartPage() {
                   </button>
                 </div>
 
-                <p className="font-display font-extrabold text-base text-[#0D1117] w-24 text-right tabular-nums">
-                  ₹{(item.price * item.quantity).toLocaleString("en-IN")}
-                </p>
+                <div className="flex items-center gap-2">
+                  <p className="font-display font-extrabold text-base text-[#0D1117] sm:w-24 text-right tabular-nums">
+                    ₹{(item.price * item.quantity).toLocaleString("en-IN")}
+                  </p>
 
-                <button
-                  onClick={() => removeFromCart(item.product_id, item.variant)}
-                  className="p-2 text-neutral-400 hover:text-rose-600"
-                  aria-label="Remove"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                  <button
+                    onClick={() => removeFromCart(item.product_id, item.variant)}
+                    className="p-2 text-neutral-400 hover:text-rose-600"
+                    aria-label="Remove"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           ))}

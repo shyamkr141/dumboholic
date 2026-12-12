@@ -28,6 +28,7 @@ export function ShopClient({
   const [total, setTotal] = useState(initialTotal);
   const [loading, setLoading] = useState(false);
   const [limit, setLimit] = useState(8);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
     setCategory(searchParams.get("category") || "all");
@@ -105,35 +106,46 @@ export function ShopClient({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <form onSubmit={handleSearch} className="relative">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+          <form onSubmit={handleSearch} className="relative flex-1 sm:w-56">
             <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search products..."
-              className="h-10 pl-10 pr-4 rounded-xl bg-white border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
+              className="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-[#E5E2DC] text-sm outline-none focus:border-amber-500"
             />
           </form>
 
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            className="h-10 px-3.5 rounded-xl bg-white border border-[#E5E2DC] text-sm font-medium outline-none focus:border-amber-500"
-          >
-            <option value="popularity">Sort: Popularity</option>
-            <option value="newest">Sort: Newest</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-          </select>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
+              className="lg:hidden flex-1 h-10 px-3.5 rounded-xl bg-white border border-[#E5E2DC] text-sm font-semibold inline-flex items-center justify-center gap-1.5"
+            >
+              <SlidersHorizontal className="w-4 h-4 text-amber-600" />
+              {mobileFiltersOpen ? "Hide Filters" : "Filters"}
+            </button>
+
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              className="flex-1 sm:flex-none h-10 px-3.5 rounded-xl bg-white border border-[#E5E2DC] text-sm font-medium outline-none focus:border-amber-500"
+            >
+              <option value="popularity">Sort: Popularity</option>
+              <option value="newest">Sort: Newest</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+          </div>
         </div>
       </div>
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pt-8">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 pt-6 sm:pt-8">
         {/* Sidebar Filters */}
-        <aside className="space-y-6">
+        <aside className={`${mobileFiltersOpen ? "block" : "hidden"} lg:block space-y-6`}>
           <div className="bg-white rounded-2xl border border-[#E5E2DC] p-5 space-y-5">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-bold text-base flex items-center gap-2">
@@ -231,7 +243,7 @@ export function ShopClient({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {products.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}

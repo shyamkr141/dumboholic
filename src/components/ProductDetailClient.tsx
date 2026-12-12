@@ -223,54 +223,58 @@ export function ProductDetailClient({
           )}
 
           {/* Qty + Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <div className="inline-flex items-center bg-white border border-[#E5E2DC] rounded-xl h-12">
+          <div className="space-y-3 pt-2">
+            <div className="flex items-center gap-3">
+              <div className="inline-flex items-center bg-white border border-[#E5E2DC] rounded-xl h-12">
+                <button
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  className="px-3.5 h-full hover:bg-[#FAF9F6] rounded-l-xl"
+                  aria-label="Decrease quantity"
+                >
+                  <Minus className="w-4 h-4" />
+                </button>
+                <span className="px-4 text-sm font-bold tabular-nums">{qty}</span>
+                <button
+                  onClick={() => setQty((q) => q + 1)}
+                  className="px-3.5 h-full hover:bg-[#FAF9F6] rounded-r-xl"
+                  aria-label="Increase quantity"
+                >
+                  <Plus className="w-4 h-4" />
+                </button>
+              </div>
               <button
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="px-3.5 h-full hover:bg-[#FAF9F6] rounded-l-xl"
-                aria-label="Decrease quantity"
+                onClick={() => toggleWishlist(product.id)}
+                className={`h-12 px-4 rounded-xl border flex items-center justify-center gap-2 text-xs font-semibold transition-colors ${
+                  isWishlisted
+                    ? "bg-rose-50 border-rose-300 text-rose-600"
+                    : "bg-white border-[#E5E2DC] text-neutral-700 hover:border-[#0D1117]"
+                }`}
+                aria-label="Wishlist"
               >
-                <Minus className="w-4 h-4" />
-              </button>
-              <span className="px-4 text-sm font-bold tabular-nums">{qty}</span>
-              <button
-                onClick={() => setQty((q) => q + 1)}
-                className="px-3.5 h-full hover:bg-[#FAF9F6] rounded-r-xl"
-                aria-label="Increase quantity"
-              >
-                <Plus className="w-4 h-4" />
+                <Heart className={`w-4 h-4 ${isWishlisted ? "fill-current" : ""}`} />
+                <span>{isWishlisted ? "Saved" : "Save"}</span>
               </button>
             </div>
 
-            <button
-              onClick={() => addToCart(product, selectedVariant, qty)}
-              disabled={product.stock <= 0}
-              className="flex-1 h-12 px-6 rounded-xl bg-[#0D1117] hover:bg-neutral-800 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              Add to Cart
-            </button>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                onClick={() => addToCart(product, selectedVariant, qty)}
+                disabled={product.stock <= 0}
+                className="h-12 px-4 rounded-xl bg-[#0D1117] hover:bg-neutral-800 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                Add to Cart
+              </button>
 
-            <button
-              onClick={handleBuyNow}
-              disabled={product.stock <= 0}
-              className="flex-1 h-12 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0D1117] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-            >
-              <Zap className="w-4 h-4" />
-              Buy Now
-            </button>
-
-            <button
-              onClick={() => toggleWishlist(product.id)}
-              className={`h-12 w-12 rounded-xl border flex items-center justify-center transition-colors ${
-                isWishlisted
-                  ? "bg-rose-50 border-rose-300 text-rose-600"
-                  : "bg-white border-[#E5E2DC] text-neutral-700 hover:border-[#0D1117]"
-              }`}
-              aria-label="Wishlist"
-            >
-              <Heart className={`w-5 h-5 ${isWishlisted ? "fill-current" : ""}`} />
-            </button>
+              <button
+                onClick={handleBuyNow}
+                disabled={product.stock <= 0}
+                className="h-12 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#0D1117] font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              >
+                <Zap className="w-4 h-4" />
+                Buy Now
+              </button>
+            </div>
           </div>
 
           {/* Shipping & Return Badges */}

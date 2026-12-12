@@ -36,7 +36,7 @@ export default function HomePage() {
   const reviews = getApprovedReviews(undefined, 3);
 
   return (
-    <div className="space-y-20">
+    <div className="space-y-14 sm:space-y-20">
       {/* 5. Hero Banner */}
       <section className="relative bg-[#0D1117] text-white overflow-hidden">
         <div className="absolute inset-0">
@@ -48,7 +48,7 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0D1117] via-[#0D1117]/85 to-transparent" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 lg:py-32">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-24 lg:py-32">
           <div className="max-w-2xl space-y-6 animate-fade-up">
             {hero.badge && (
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wider uppercase">
@@ -154,7 +154,7 @@ export default function HomePage() {
             Shop Bestsellers <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {bestsellers.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -219,7 +219,7 @@ export default function HomePage() {
             Explore New <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {newArrivals.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -238,7 +238,7 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {[
               {
                 icon: FlaskConical,
@@ -294,7 +294,7 @@ export default function HomePage() {
             Full Catalog <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {featured.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
