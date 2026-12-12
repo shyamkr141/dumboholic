@@ -293,7 +293,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex overflow-x-auto flex-nowrap lg:flex-wrap gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
         {[
           { id: "overview", label: "Overview & Reports", icon: BarChart3 },
           { id: "products", label: "Products & Stock", icon: Package },
@@ -307,7 +307,7 @@ export default function AdminDashboardPage() {
           <button
             key={t.id}
             onClick={() => setTab(t.id as typeof tab)}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors ${
               tab === t.id
                 ? "bg-[#0D1117] text-white"
                 : "bg-white border border-[#E5E2DC] text-neutral-700 hover:bg-[#FAF9F6]"
@@ -322,7 +322,7 @@ export default function AdminDashboardPage() {
       {/* Overview */}
       {tab === "overview" && stats && (
         <div className="space-y-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {[
               { label: "Total Revenue", val: `₹${stats.revenue.toLocaleString("en-IN")}` },
               { label: "Verified Paid Revenue", val: `₹${stats.paid_revenue.toLocaleString("en-IN")}` },
@@ -627,7 +627,8 @@ export default function AdminDashboardPage() {
       {/* Customers */}
       {tab === "customers" && stats && (
         <div className="bg-white rounded-2xl border border-[#E5E2DC] overflow-hidden">
-          <table className="w-full text-sm text-left">
+          <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left min-w-[520px]">
             <thead className="bg-[#FAF9F6] text-xs uppercase text-neutral-500 border-b border-[#E5E2DC]">
               <tr>
                 <th className="px-4 py-3">Customer</th>
@@ -652,6 +653,7 @@ export default function AdminDashboardPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

@@ -144,7 +144,7 @@ function AccountContent() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex overflow-x-auto flex-nowrap sm:flex-wrap gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
         {[
           { id: "orders", label: "Orders & Tracking", icon: Package },
           { id: "addresses", label: "Saved Addresses", icon: MapPin },
@@ -154,7 +154,7 @@ function AccountContent() {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition-colors ${
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors ${
               tab === t.id
                 ? "bg-[#0D1117] text-white"
                 : "bg-white border border-[#E5E2DC] text-neutral-700 hover:bg-[#FAF9F6]"
@@ -308,7 +308,7 @@ function AccountContent() {
       )}
 
       {tab === "wishlist" && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-6">
           {wishlistProducts.length === 0 ? (
             <p className="text-sm text-neutral-500 col-span-full">Your wishlist is empty.</p>
           ) : (

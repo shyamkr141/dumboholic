@@ -24,29 +24,29 @@ export function QuickViewModal() {
   const activeOrig = variantObj ? variantObj.original_price : quickViewProduct.original_price;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
       <div
         className="fixed inset-0 bg-black/60 backdrop-blur-xs"
         onClick={() => setQuickViewProduct(null)}
       />
-      <div className="relative bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl z-10 grid grid-cols-1 md:grid-cols-2 animate-fade-up">
+      <div className="relative bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl z-10 grid grid-cols-1 md:grid-cols-2 animate-fade-up">
         <button
           onClick={() => setQuickViewProduct(null)}
-          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/90 hover:bg-[#0D1117] hover:text-white transition-colors"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 p-2 rounded-full bg-white/90 hover:bg-[#0D1117] hover:text-white transition-colors"
           aria-label="Close Quick View"
         >
           <X className="w-5 h-5" />
         </button>
 
-        <div className="bg-[#FAF9F6] p-6 flex items-center justify-center">
+        <div className="bg-[#FAF9F6] p-4 sm:p-6 flex items-center justify-center">
           <img
             src={quickViewProduct.images[0] || "/images/whey-isolate.jpg"}
             alt={quickViewProduct.name}
-            className="w-full max-w-[280px] aspect-square object-cover rounded-2xl"
+            className="w-full max-w-[200px] sm:max-w-[280px] aspect-square object-cover rounded-2xl"
           />
         </div>
 
-        <div className="p-6 md:p-8 flex flex-col justify-between space-y-4">
+        <div className="p-5 sm:p-6 md:p-8 flex flex-col justify-between space-y-4">
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-semibold text-amber-700 uppercase tracking-wider">
               <span>{quickViewProduct.category_name}</span>

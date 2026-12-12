@@ -159,7 +159,7 @@ export default async function HomePage() {
             Shop Bestsellers <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {bestsellers.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -224,7 +224,7 @@ export default async function HomePage() {
             Explore New <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {newArrivals.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -243,7 +243,7 @@ export default async function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
             {[
               {
                 icon: FlaskConical,
@@ -299,7 +299,7 @@ export default async function HomePage() {
             Full Catalog <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
           {featured.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
