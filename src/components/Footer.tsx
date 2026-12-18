@@ -8,9 +8,11 @@ export function Footer() {
         {/* Brand Column */}
         <div className="space-y-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center">
-              <span className="font-display font-black text-[#0A0A0A] text-lg">D</span>
-            </div>
+            <img
+              src="/images/logo-icon.jpg"
+              alt="Dumboholic Nutrition"
+              className="w-10 h-10 rounded-full object-cover border border-red-500/50 shrink-0"
+            />
             <div>
               <p className="font-display font-extrabold text-white tracking-tight text-lg leading-none">
                 DUMBOHOLIC

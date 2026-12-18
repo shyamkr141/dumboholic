@@ -31,6 +31,11 @@ export const metadata: Metadata = {
     description: "Lab-certified sports nutrition & performance wellness. Zero compromise.",
     type: "website",
     locale: "en_IN",
+    images: ["/images/logo-full.jpg"],
+  },
+  icons: {
+    icon: "/images/logo-icon.jpg",
+    apple: "/images/logo-icon.jpg",
   },
 };
 

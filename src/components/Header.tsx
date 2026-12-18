@@ -97,13 +97,12 @@ export function Header() {
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
-          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0 group">
-            <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-red-600 flex items-center justify-center shadow-sm group-hover:bg-[#0A0A0A] transition-colors shrink-0">
-              <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-5 sm:h-5 text-white transition-colors" fill="none" stroke="currentColor" strokeWidth="2.4">
-                <path d="M6 4h7a7 7 0 0 1 0 16H6V4z" />
-                <path d="M10 9h3a3 3 0 0 1 0 6h-3V9z" />
-              </svg>
-            </div>
+          <Link href="/" className="flex items-center gap-2 shrink-0 group">
+            <img
+              src="/images/logo-icon.jpg"
+              alt="Dumboholic Nutrition"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-red-500/40 shadow-sm shrink-0"
+            />
             <div className="flex flex-col leading-none">
               <span className="font-display font-extrabold text-[14px] sm:text-lg tracking-tight text-[#0A0A0A]">
                 DUMBOHOLIC
