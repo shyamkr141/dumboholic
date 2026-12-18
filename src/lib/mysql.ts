@@ -318,6 +318,57 @@ async function initMySqlSchema(pool: Pool) {
     ]
   );
 
+  // Always sync The Dumbbell Pro Shaker Bottle (₹499) into MySQL
+  const shakerImages = [
+    "/images/shaker/01-main.jpg",
+    "/images/shaker/02-open-mixer.jpg",
+    "/images/shaker/03-flat-lay.jpg",
+    "/images/shaker/04-a-better-way.jpg",
+    "/images/shaker/05-standout-style.jpg",
+    "/images/shaker/06-our-shakers.jpg",
+    "/images/shaker/07-ready-routine.jpg",
+  ];
+  await pool.execute(
+    `UPDATE products SET
+      name = ?,
+      short_description = ?,
+      description = ?,
+      price = ?,
+      original_price = ?,
+      images = ?,
+      variants = ?,
+      specs = ?,
+      features = ?
+     WHERE slug = 'obsidian-insulated-steel-shaker'`,
+    [
+      "The Dumbbell Pro Shaker Bottle (700ml)",
+      "Leakproof matte-black gym shaker with 3D vortex mixer ball for lump-free protein & pre-workout shakes.",
+      "Built for your everyday training routine. The Dumbbell Pro Shaker Bottle features a leakproof flip-cap lid, ergonomic matte-black grip, and an integrated 3D vortex mixing ball that blends whey protein, creatine, and pre-workout smoothly in seconds without clumps.",
+      499,
+      799,
+      JSON.stringify(shakerImages),
+      JSON.stringify([
+        { name: "700 ml / Matte Black + Gold Print", price: 499, original_price: 799, stock: 72 },
+      ]),
+      JSON.stringify({
+        Capacity: "700 ml",
+        Material: "BPA-Free Food-Grade Polymer",
+        Mixer: "3D Vortex Agitator Ball Included",
+        Lid: "100% Leakproof Flip-Lock Cap",
+      }),
+      JSON.stringify([
+        "100% leakproof twist-lock lid & carry loop",
+        "Includes 3D vortex mixer ball for smooth shakes",
+        "Dishwasher-safe, odor-resistant & BPA-free",
+        "Ideal for Whey Protein, Creatine & Pre-Workout",
+      ]),
+    ]
+  );
+  await pool.execute(
+    "UPDATE categories SET image = ? WHERE slug = 'accessories'",
+    ["/images/shaker/01-main.jpg"]
+  );
+
   // Seed initial data once if empty
   const [userRows] = await pool.execute<RowDataPacket[]>("SELECT COUNT(*) as cnt FROM users");
   if (Number(userRows[0]?.cnt || 0) > 0) return;

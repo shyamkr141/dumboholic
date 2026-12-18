@@ -34,8 +34,11 @@ export const metadata: Metadata = {
     images: ["/images/logo-full.jpg"],
   },
   icons: {
-    icon: "/images/logo-icon.jpg",
-    apple: "/images/logo-icon.jpg",
+    icon: [
+      { url: "/images/logo-icon.jpg?v=2", type: "image/jpeg" },
+    ],
+    shortcut: "/images/logo-icon.jpg?v=2",
+    apple: "/images/logo-icon.jpg?v=2",
   },
 };
 
