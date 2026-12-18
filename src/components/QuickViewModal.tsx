@@ -38,11 +38,11 @@ export function QuickViewModal() {
           <X className="w-5 h-5" />
         </button>
 
-        <div className="bg-[#F5F5F7] p-4 sm:p-6 flex items-center justify-center">
+        <div className="bg-white p-4 sm:p-6 flex items-center justify-center">
           <img
             src={quickViewProduct.images[0] || "/images/whey-isolate.jpg"}
             alt={quickViewProduct.name}
-            className="w-full max-w-[200px] sm:max-w-[280px] aspect-square object-cover rounded-2xl"
+            className="w-full max-w-[220px] sm:max-w-[300px] aspect-square object-contain rounded-2xl"
           />
         </div>
 

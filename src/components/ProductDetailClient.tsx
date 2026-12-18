@@ -120,24 +120,24 @@ export function ProductDetailClient({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* Image Gallery */}
         <div className="space-y-4">
-          <div className="aspect-square rounded-3xl bg-white border border-[#E4E4E7] overflow-hidden flex items-center justify-center">
+          <div className="aspect-square rounded-3xl bg-white border border-[#E4E4E7] overflow-hidden flex items-center justify-center p-2 sm:p-4">
             <img
               src={activeImage}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain rounded-2xl"
             />
           </div>
           {product.images.length > 1 && (
-            <div className="flex flex-wrap gap-2.5 sm:gap-3">
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               {product.images.map((img, i) => (
                 <button
                   key={`${img}-${i}`}
                   onClick={() => setActiveImage(img)}
-                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                    activeImage === img ? "border-[#0A0A0A] scale-105" : "border-[#E4E4E7] opacity-70 hover:opacity-100"
+                  className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 bg-white p-1 transition-all cursor-pointer flex items-center justify-center ${
+                    activeImage === img ? "border-red-600 scale-105 shadow-sm" : "border-[#E4E4E7] opacity-75 hover:opacity-100"
                   }`}
                 >
-                  <img src={img} alt={`${product.name} view ${i + 1}`} className="w-full h-full object-cover" />
+                  <img src={img} alt={`${product.name} view ${i + 1}`} className="w-full h-full object-contain rounded-lg" />
                 </button>
               ))}
             </div>
