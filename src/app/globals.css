@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f5f7;
+  --background: #f8f8fa;
   --foreground: #0a0a0a;
   --surface: #ffffff;
-  --surface-muted: #ececef;
+  --surface-muted: #f1f1f4;
   --border: #e4e4e7;
   --accent: #dc2626;
   --accent-hover: #b91c1c;
@@ -55,6 +55,25 @@ h1, h2, h3, h4, .font-display {
 
 .animate-fade-up {
   animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Custom subtle scrollbar */
