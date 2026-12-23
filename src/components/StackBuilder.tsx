@@ -139,11 +139,11 @@ export function StackBuilder({ products }: { products: Product[] }) {
                     : "border-[#E4E4E7] bg-[#F8F8FA] hover:border-red-400 text-[#0A0A0A]"
                 }`}
               >
-                <div className="aspect-square rounded-xl bg-white p-2 flex items-center justify-center overflow-hidden">
+                <div className="aspect-square rounded-xl bg-gradient-to-b from-white to-[#F4F4F6] p-2.5 flex items-center justify-center overflow-hidden">
                   <img
                     src={p.images[0] || "/images/whey-isolate.jpg"}
                     alt={p.name}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-contain drop-shadow-sm"
                   />
                 </div>
                 <p className="font-display font-bold text-xs line-clamp-2 flex-1">{p.name}</p>

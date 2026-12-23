@@ -122,15 +122,16 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Right Showcase Card (Zero Text Overlap) */}
+          {/* Right Showcase Card (Full-bleed crisp hero framing) */}
           <div className="lg:col-span-6">
-            <div className="relative rounded-3xl overflow-hidden bg-[#141416] border border-white/10 shadow-2xl aspect-[4/3] sm:aspect-[16/11] flex items-center justify-center p-3 sm:p-4">
+            <div className="relative rounded-3xl overflow-hidden bg-[#141416] border border-white/15 shadow-2xl aspect-[4/3] sm:aspect-[16/11]">
               <img
                 src={hero.image}
                 alt={hero.title}
-                className="w-full h-full object-contain rounded-2xl"
+                className="w-full h-full object-cover object-center"
               />
-              <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto bg-[#0A0A0A]/90 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 flex items-center gap-3">
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-5 sm:left-5 sm:right-auto bg-[#0A0A0A]/90 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 flex items-center gap-3">
                 <div className="w-8 h-8 rounded-full bg-red-600 text-white flex items-center justify-center font-display font-black text-xs shrink-0">
                   4.9★
                 </div>
@@ -182,11 +183,11 @@ export default async function HomePage() {
               href={`/shop?category=${cat.slug}`}
               className="group bg-white rounded-3xl border border-[#E4E4E7] p-4 flex flex-col items-center text-center hover:border-red-500 hover:shadow-lg transition-all"
             >
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#F8F8FA] overflow-hidden mb-3 p-2 flex items-center justify-center">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-b from-white to-[#F4F4F6] border border-[#E4E4E7]/70 overflow-hidden mb-3 p-2 flex items-center justify-center">
                 <img
                   src={cat.image || "/images/whey-isolate.jpg"}
                   alt={cat.name}
-                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-contain drop-shadow-sm group-hover:scale-108 transition-transform duration-300"
                 />
               </div>
               <h3 className="font-display font-bold text-xs sm:text-sm text-[#0A0A0A] group-hover:text-red-600">

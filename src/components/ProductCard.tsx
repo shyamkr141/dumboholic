@@ -17,13 +17,13 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <div className="group bg-white rounded-3xl border border-[#E4E4E7] overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl hover:border-neutral-300 hover:-translate-y-1">
       {/* Image Box */}
-      <div className="relative aspect-square bg-white overflow-hidden border-b border-[#F1F1F4]">
-        <Link href={`/product/${product.slug}`} className="w-full h-full flex items-center justify-center p-2.5 sm:p-4">
+      <div className="relative aspect-square bg-gradient-to-b from-white via-white to-[#F4F4F6] overflow-hidden border-b border-[#F1F1F4]">
+        <Link href={`/product/${product.slug}`} className="w-full h-full flex items-center justify-center p-3 sm:p-5">
           <img
             src={product.images[0] || "/images/whey-isolate.jpg"}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-contain drop-shadow-md transition-transform duration-500 group-hover:scale-108"
           />
         </Link>
 
